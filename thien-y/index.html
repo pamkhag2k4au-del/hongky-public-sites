@@ -11,14 +11,17 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- HEADER GỌN SẠCH KIỂU CHUỖI F&B LỚN -->
+  <!-- HIỆU ỨNG TUYẾT RƠI NHẸ MÙA LỄ HỘI T12 -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- HEADER ĐỎ ĐEN SANG TRỌNG CHUẨN MÌ CAY SEOUL -->
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand-logo" aria-label="Sủi Cảo Thiên Ý">
         <img src="./assets/logo-thien-y.png" alt="Sủi Cảo Thiên Ý" />
         <div class="brand-text">
           <span class="brand-name">SỦI CẢO THIÊN Ý</span>
-          <span class="brand-sub">HỒNG KÝ GROUP</span>
+          <span class="brand-sub">TINH HOA SỦI CẢO · HỒNG KÝ GROUP</span>
         </div>
       </a>
 
@@ -27,33 +30,33 @@
         <a href="#gioi-thieu" class="nav-link">GIỚI THIỆU</a>
         <a href="#thuc-don" class="nav-link">THỰC ĐƠN</a>
         <a href="#uu-dai" class="nav-link">ƯU ĐÃI 15 NGÀY</a>
-        <a href="#lien-he" class="nav-link">LIÊN HỆ</a>
+        <a href="#lien-he" class="nav-link">CHI NHÁNH</a>
+        <button type="button" class="nav-link nav-ai-link" id="navOpenAiBtn">TRỢ LÝ AI</button>
       </nav>
 
       <div class="header-actions">
-        <a href="tel:0981645670" class="btn-hotline">☎ 0981.645.670</a>
         <button type="button" class="btn-cart" id="openCartBtn" aria-label="Giỏ món">
           🛒 <span id="cartCount">0</span>
         </button>
-        <button type="button" class="btn-book" data-open-modal="reservation">ĐẶT BÀN</button>
+        <button type="button" class="btn-book" data-open-modal="reservation">Đặt bàn</button>
         <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Mở menu">☰</button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- FULL-BLEED HERO SLIDER 100% ẢNH MÓN SẮC NÉT -->
+    <!-- FULL-BLEED HERO SLIDER NỀN TỐI ẤM -->
     <section class="hero-slider" aria-label="Banner nổi bật Sủi Cảo Thiên Ý">
       <div class="slides" id="heroSlides">
         <article class="slide active" style="background-image:url('./assets/hero-banner-1.jpg')">
           <div class="slide-overlay"></div>
           <div class="container slide-content">
-            <span class="slide-kicker">TINH HOA SỦI CẢO THỦ CÔNG · HỒNG KÝ GROUP</span>
+            <span class="slide-kicker">HỒNG KÝ GROUP · SỦI CẢO THỦ CÔNG</span>
             <h1>VỎ MỎNG DAI<br /><span>NHÂN TÔM THỊT NGUYÊN CON</span></h1>
-            <p>Gói tươi 100% mỗi sáng tại B4/21 Trần Đại Nghĩa · Nước dùng hầm xương thanh ngọt đậm vị.</p>
+            <p>Gói tươi 100% mỗi sáng tại B4/21 Trần Đại Nghĩa, Tân Nhựt, Bình Chánh — nước dùng hầm xương thanh ngọt, đậm vị từ tô đầu tiên.</p>
             <div class="slide-actions">
-              <a href="#thuc-don" class="cta-red">XEM THỰC ĐƠN</a>
-              <button type="button" class="cta-outline" data-open-modal="reservation">ĐẶT BÀN NGAY</button>
+              <button type="button" class="cta-red" data-open-modal="reservation">Đặt bàn ngay</button>
+              <a href="#thuc-don" class="cta-gold-outline">Xem thực đơn</a>
             </div>
           </div>
         </article>
@@ -63,10 +66,10 @@
           <div class="container slide-content">
             <span class="slide-kicker">ƯU ĐÃI 15 NGÀY · 14/12 – 28/12/2026</span>
             <h1>ĂN NGON QUÁ ĐỜI<br /><span>COMBO CHỈ TỪ 79.000Đ</span></h1>
-            <p>Combo Mì Sủi Cảo, Dimsum xửng tre bốc khói &amp; Combo Gia Đình tiết kiệm đến 18%.</p>
+            <p>Thưởng thức trọn bộ Combo Mì Sủi Cảo, Dimsum xửng tre bốc khói &amp; Combo Gia Đình tiết kiệm đến 18%.</p>
             <div class="slide-actions">
-              <a href="#uu-dai" class="cta-gold">SĂN COMBO NGAY</a>
-              <a href="#thuc-don" class="cta-outline">XEM 40+ MÓN</a>
+              <a href="#uu-dai" class="cta-red">Săn ưu đãi ngay</a>
+              <a href="#thuc-don" class="cta-gold-outline">Xem 40+ món</a>
             </div>
           </div>
         </article>
@@ -74,12 +77,12 @@
         <article class="slide" style="background-image:url('./assets/space-tdn.jpg')">
           <div class="slide-overlay"></div>
           <div class="container slide-content">
-            <span class="slide-kicker">KHÔNG GIAN ẤM CÚNG · MỞ CỬA 07:00 – 22:00</span>
-            <h1>SỦI CẢO THIÊN Ý<br /><span>B4/21 TRẦN ĐẠI NGHĨA</span></h1>
-            <p>Phục vụ tại bàn, mang về &amp; giao nóng nhanh khu vực Bình Chánh · Hotline 0981.645.670.</p>
+            <span class="slide-kicker">MỞ CỬA 07:00 – 22:00 MỖI NGÀY</span>
+            <h1>KHÔNG GIAN ẤM CÚNG<br /><span>B4/21 TRẦN ĐẠI NGHĨA</span></h1>
+            <p>Phục vụ tại bàn, mang về &amp; giao nóng nhanh khu vực Bình Chánh · Hotline quán 0981.645.670.</p>
             <div class="slide-actions">
-              <button type="button" class="cta-red" data-open-modal="reservation">GIỮ BÀN TRƯỚC</button>
-              <a href="#lien-he" class="cta-outline">XEM CHỈ ĐƯỜNG</a>
+              <button type="button" class="cta-red" data-open-modal="reservation">Giữ bàn trước</button>
+              <a href="#lien-he" class="cta-gold-outline">Tìm đường đến quán</a>
             </div>
           </div>
         </article>
@@ -94,30 +97,67 @@
       </div>
     </section>
 
-    <!-- CÂU CHUYỆN THƯƠNG HIỆU 2 CỘT SẠCH SANG -->
-    <section class="section about-section" id="gioi-thieu">
-      <div class="container about-grid">
-        <div class="about-media">
-          <img src="./assets/hero-sc-tc.jpg" alt="Sủi Cảo Thập Cẩm Thiên Ý" />
-          <div class="about-badge">GÓI TƯƠI 100% MỖI SÁNG</div>
+    <!-- DẢI 4 CON SỐ CHẠY TĂNG DẦN (COUNT-UP COUNTER CHUẨN MÌ CAY SEOUL) -->
+    <section class="stats-band" id="statsBand" aria-label="Con số nổi bật Sủi Cảo Thiên Ý">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <div class="stat-num" data-count-to="40" data-suffix="+">0</div>
+          <div class="stat-label">MÓN SỦI CẢO &amp; DIMSUM</div>
         </div>
-        <div class="about-copy">
-          <span class="sec-kicker">VỀ SỦI CẢO THIÊN Ý</span>
-          <h2 class="sec-title">HƯƠNG VỊ THỦ CÔNG<br />TRỌN VẸN TỪ TÔ ĐẦU TIÊN</h2>
-          <p class="about-lead">
-            Thuộc hệ sinh thái ẩm thực <strong>Hồng Ký Group</strong>, Sủi Cảo Thiên Ý mang đến trải nghiệm sủi cảo thủ công chuẩn vị với lớp vỏ vàng óng dai nhẹ, nhân tôm thịt tươi đầy đặn và nồi nước lèo hầm xương ngọt thanh tự nhiên.
-          </p>
-          <div class="about-metrics">
-            <div class="metric"><strong>40+</strong><span>Món Sủi Cảo &amp; Dimsum</span></div>
-            <div class="metric"><strong>3 Cách</strong><span>Nước · Khô · Chiên Giòn</span></div>
-            <div class="metric"><strong>07h–22h</strong><span>Phục vụ mỗi ngày</span></div>
-          </div>
-          <a href="#thuc-don" class="cta-red">KHÁM PHÁ THỰC ĐƠN →</a>
+        <div class="stat-item">
+          <div class="stat-num" data-count-to="100" data-suffix="%">0</div>
+          <div class="stat-label">GÓI TƯƠI MỖI SÁNG</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-count-to="15" data-suffix=" NGÀY">0</div>
+          <div class="stat-label">ƯU ĐÃI KHAI TRƯƠNG</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-count-to="3" data-suffix="">0</div>
+          <div class="stat-label">CÁCH ĂN: NƯỚC · KHÔ · CHIÊN</div>
         </div>
       </div>
     </section>
 
-    <!-- THỰC ĐƠN NỔI BẬT — ẢNH LỚN SẮC NÉT KIỂU MÌ CAY SEOUL -->
+    <!-- MỚI KHAI TRƯƠNG & ƯU ĐÃI (CAROUSEL BẤM TRƯỢT NGANG CHUẨN MÌ CAY SEOUL) -->
+    <section class="section promo-band" id="uu-dai">
+      <div class="container">
+        <div class="sec-head-split">
+          <div>
+            <h2 class="sec-title-red">MỚI KHAI TRƯƠNG &amp; ƯU ĐÃI</h2>
+            <p class="sec-sub">Cập nhật tự động các gói ưu đãi 15 ngày vàng (14/12 – 28/12/2026) tại Sủi Cảo Thiên Ý.</p>
+          </div>
+          <a href="#thuc-don" class="sec-link-red">Xem tất cả thực đơn →</a>
+        </div>
+        <div class="promo-carousel-wrap">
+          <button type="button" class="carousel-btn prev" id="promoPrev" aria-label="Xem ưu đãi trước">‹</button>
+          <div class="promo-track" id="comboGrid"></div>
+          <button type="button" class="carousel-btn next" id="promoNext" aria-label="Xem ưu đãi tiếp theo">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DẢI NỀN NÂU ĐEN #2d1111: 3 CÁCH ĂN SỦI CẢO (TƯƠNG ĐƯƠNG KHỐI 7 CẤP ĐỘ CAY CỦA SEOUL) -->
+    <section class="section ways-dark-band" aria-label="3 cách thưởng thức sủi cảo Thiên Ý">
+      <div class="container ways-grid">
+        <div class="ways-photo">
+          <img src="./assets/hero-sc-tc.jpg" alt="Sủi Cảo Thập Cẩm Thiên Ý" />
+        </div>
+        <div class="ways-copy">
+          <span class="ways-kicker">TINH HOA SỦI CẢO THỦ CÔNG</span>
+          <h2>THỬ THÁCH 3 CÁCH ĂN CHUẨN VỊ THIÊN Ý</h2>
+          <p>Mỗi viên sủi cảo gói tươi 100% mỗi sáng, nhân tôm thịt đầy đặn — chọn đúng kiểu bạn thích:</p>
+          <div class="ways-pills">
+            <span class="way-pill w1">🍜 Cách 1 · Sủi Cảo Nước Thanh Ngọt</span>
+            <span class="way-pill w2">🥢 Cách 2 · Sủi Cảo Khô Sốt Dầu Hào</span>
+            <span class="way-pill w3">🔥 Cách 3 · Sủi Cảo Chiên Giòn Vàng Rụm</span>
+          </div>
+          <button type="button" class="cta-gold-solid" data-open-modal="reservation">Đặt bàn thưởng thức ngay</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- THỰC ĐƠN ĐẶC SẮC (40 MÓN ẢNH LỚN 4:3) -->
     <section class="section menu-section" id="thuc-don">
       <div class="container">
         <div class="sec-head-center">
@@ -130,22 +170,29 @@
       </div>
     </section>
 
-    <!-- ƯU ĐÃI 15 NGÀY — NỀN TỐI TƯƠNG PHẢN CAO -->
-    <section class="section promo-section" id="uu-dai">
-      <div class="container">
-        <div class="sec-head-center light">
-          <span class="sec-kicker gold">14/12 – 28/12/2026 · ĂN NGON QUÁ ĐỜI</span>
-          <h2 class="sec-title">COMBO ƯU ĐÃI ĐẶC BIỆT</h2>
+    <!-- CÂU CHUYỆN THƯƠNG HIỆU -->
+    <section class="section about-section" id="gioi-thieu">
+      <div class="container about-grid">
+        <div class="about-media">
+          <img src="./assets/hero-sc-tc.jpg" alt="Sủi Cảo Thập Cẩm Thiên Ý" />
+          <div class="about-badge">GÓI TƯƠI 100% MỖI SÁNG</div>
         </div>
-        <div class="combo-grid" id="comboGrid"></div>
+        <div class="about-copy">
+          <span class="sec-kicker">VỀ SỦI CẢO THIÊN Ý</span>
+          <h2 class="sec-title">HƯƠNG VỊ THỦ CÔNG<br />TRỌN VẸN TỪ TÔ ĐẦU TIÊN</h2>
+          <p class="about-lead">
+            Thuộc hệ sinh thái <strong>Hồng Ký Group</strong>, Sủi Cảo Thiên Ý giữ trọn tinh hoa sủi cảo thủ công: vỏ vàng mỏng dai, nhân tôm thịt nguyên con tươi ngọt và nước dùng hầm xương thanh dịu mỗi sáng.
+          </p>
+          <a href="#lien-he" class="cta-red">XEM ĐỊA CHỈ &amp; ĐẶT BÀN →</a>
+        </div>
       </div>
     </section>
 
-    <!-- HỆ THỐNG CỬA HÀNG & LIÊN HỆ -->
+    <!-- HỆ THỐNG CHI NHÁNH & LIÊN HỆ -->
     <section class="section contact-section" id="lien-he">
       <div class="container contact-grid">
         <div class="contact-card">
-          <span class="sec-kicker">HỆ THỐNG CHI NHÁNH</span>
+          <span class="sec-kicker">HỆ THỐNG CỬA HÀNG</span>
           <h2 class="sec-title">SỦI CẢO THIÊN Ý<br />TRẦN ĐẠI NGHĨA</h2>
           <ul class="contact-list">
             <li><strong>Địa chỉ:</strong> B4/21 Trần Đại Nghĩa, Xã Tân Nhựt, Bình Chánh, TP.HCM</li>
@@ -154,9 +201,9 @@
             <li><strong>CSKH Hệ thống:</strong> <a href="tel:0769226264">076.922.6264</a></li>
           </ul>
           <div class="contact-btns">
-            <a class="cta-red" href="https://zalo.me/2396168891059012123" target="_blank" rel="noopener">NHẮN ZALO OA</a>
-            <a class="cta-dark" href="https://www.facebook.com/profile.php?id=61594401744265" target="_blank" rel="noopener">FANPAGE THIÊN Ý</a>
-            <button type="button" class="cta-gold" data-open-modal="reservation">ĐẶT BÀN NGAY</button>
+            <a class="cta-red" href="https://zalo.me/2396168891059012123" target="_blank" rel="noopener">Nhắn Zalo OA</a>
+            <a class="cta-dark" href="https://www.facebook.com/profile.php?id=61594401744265" target="_blank" rel="noopener">Fanpage Thiên Ý</a>
+            <button type="button" class="cta-gold-outline dark-outline" data-open-modal="reservation">Đặt bàn ngay</button>
           </div>
         </div>
         <div class="contact-photo">
@@ -179,6 +226,33 @@
     </div>
   </footer>
 
+  <!-- BONG BÓNG TRỢ LÝ AI THIÊN Ý GÓC PHẢI DƯỚI (CHUẨN MÌ CAY SEOUL) -->
+  <div class="ai-widget" id="aiWidget">
+    <div class="ai-greeting" id="aiGreeting">
+      <button type="button" class="ai-greet-close" id="closeAiGreeting" aria-label="Ẩn lời chào">✕</button>
+      <strong>AI Thiên Ý xin chào 👋</strong> Cần xem combo 79K, chọn món ngon hay đặt bàn? Hỏi mình nhé!
+    </div>
+    <button type="button" class="ai-fab" id="toggleAiChat" aria-label="Mở Trợ lý AI Thiên Ý">
+      🥟<span class="ai-badge">1</span>
+    </button>
+  </div>
+
+  <!-- HỘP CHAT TRỢ LÝ AI NHANH -->
+  <div class="ai-chat-panel" id="aiChatPanel" hidden>
+    <div class="ai-chat-head">
+      <div><strong>Trợ lý AI Sủi Cảo Thiên Ý</strong><span>Hỗ trợ chọn món &amp; ưu đãi 24/7</span></div>
+      <button type="button" id="closeAiChat" class="ai-chat-close">✕</button>
+    </div>
+    <div class="ai-chat-body" id="aiChatBody">
+      <div class="ai-msg bot">Xin chào! Bạn muốn mình gợi ý món bán chạy, Combo 15 ngày (từ 79.000đ) hay đặt bàn tại B4/21 Trần Đại Nghĩa?</div>
+    </div>
+    <div class="ai-quick-chips">
+      <button type="button" data-ai-q="Combo ưu đãi 15 ngày có gì?">Combo 79K có gì?</button>
+      <button type="button" data-ai-q="Món nào ngon nhất quán?">Món ngon nhất?</button>
+      <button type="button" data-ai-q="Địa chỉ và giờ mở cửa?">Địa chỉ &amp; giờ mở?</button>
+    </div>
+  </div>
+
   <!-- MODAL ĐẶT BÀN -->
   <div class="modal-backdrop" id="reservationModal" hidden>
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="resTitle">
@@ -193,13 +267,13 @@
           <label>Số khách<input type="number" name="guests" min="1" max="50" value="4" required /></label>
           <label>Giờ đến<input type="time" name="time" value="18:30" required /></label>
         </div>
-        <label>Ghi chú thêm<input type="text" name="note" placeholder="VD: Bàn gần máy lạnh, gọi trước Combo Gia Đình..." /></label>
-        <button type="submit" class="cta-red btn-full">XÁC NHẬN ĐẶT BÀN</button>
+        <label>Ghi chú thêm<input type="text" name="note" placeholder="VD: Bàn máy lạnh, gọi trước Combo Gia Đình..." /></label>
+        <button type="submit" class="cta-red btn-full">Xác nhận đặt bàn</button>
       </form>
     </div>
   </div>
 
-  <!-- DRAWER GIỎ MÓN -->
+  <!-- MODAL GIỎ MÓN -->
   <div class="modal-backdrop" id="cartModal" hidden>
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
       <div class="modal-head">
@@ -210,8 +284,8 @@
       <div class="cart-footer">
         <div class="cart-total">Tạm tính: <strong id="cartTotal">0đ</strong></div>
         <div class="cart-actions">
-          <a href="tel:0981645670" class="cta-red btn-full">GỌI ĐẶT NGAY: 0981.645.670</a>
-          <a href="https://zalo.me/2396168891059012123" target="_blank" rel="noopener" class="cta-dark btn-full">GỬI ĐƠN QUA ZALO OA</a>
+          <a href="tel:0981645670" class="cta-red btn-full">Gọi đặt ngay: 0981.645.670</a>
+          <a href="https://zalo.me/2396168891059012123" target="_blank" rel="noopener" class="cta-dark btn-full">Gửi đơn qua Zalo OA</a>
         </div>
       </div>
     </div>
