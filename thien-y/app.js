@@ -394,25 +394,35 @@
     heroEl.addEventListener('mouseleave', () => { targetX = 0; targetY = 0; });
 
     function tickParallax() {
-      curX += (targetX - curX) * 0.07;
-      curY += (targetY - curY) * 0.07;
-      const scrollRatio = Math.min(1, Math.max(0, window.scrollY / Math.max(1, heroEl.offsetHeight)));
+      curX += (targetX - curX) * 0.09;
+      curY += (targetY - curY) * 0.09;
+      const scrollRatio = Math.min(1.2, Math.max(0, window.scrollY / Math.max(1, heroEl.offsetHeight)));
       const activeSlide = heroEl.querySelector('.slide.active');
       if (activeSlide) {
         activeSlide.querySelectorAll('.parallax-layer').forEach((layer) => {
-          const d = Number(layer.dataset.depth || 0.2);
+          const d = Number(layer.dataset.depth || 0.25);
           if (layer.classList.contains('slide-bg')) {
-            const tx = -curX * 18 * (1 + d);
-            const ty = -curY * 12 * (1 + d) + scrollRatio * 90;
-            const sc = 1.06 + scrollRatio * 0.08;
+            const tx = -curX * 42;
+            const ty = -curY * 26 + scrollRatio * 145;
+            const sc = 1.12 + scrollRatio * 0.16;
             layer.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
+          } else if (layer.classList.contains('hero-depth-stage')) {
+            const tx = curX * 34;
+            const ty = curY * 22 - scrollRatio * 95;
+            const rotY = curX * 10;
+            const rotX = -curY * 8;
+            layer.style.transform = `perspective(900px) translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
+          } else if (layer.classList.contains('depth-mascot')) {
+            const tx = curX * 24;
+            const ty = curY * 18 - scrollRatio * 48;
+            layer.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 40px)`;
           } else if (layer.classList.contains('slide-content')) {
-            const tx = curX * 10;
-            const ty = curY * 6 - scrollRatio * 42;
+            const tx = curX * 16;
+            const ty = curY * 10 - scrollRatio * 58;
             layer.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
           } else {
-            const tx = -curX * 30 * d;
-            const ty = -curY * 20 * d + scrollRatio * 60 * d;
+            const tx = -curX * 55 * d;
+            const ty = -curY * 32 * d + scrollRatio * 95 * d;
             layer.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
           }
         });
@@ -420,6 +430,21 @@
       requestAnimationFrame(tickParallax);
     }
     requestAnimationFrame(tickParallax);
+  }
+
+  // 4B. SCROLL-REVEAL CHUYỂN CẢNH TỪNG KHỐI KHI CUỘN TRANG
+  const revealTargets = [...document.querySelectorAll('main > section.section')];
+  if (revealTargets.length && 'IntersectionObserver' in window && !reduceMotion) {
+    revealTargets.forEach((sec) => sec.classList.add('reveal-section'));
+    const revObs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          revObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealTargets.forEach((sec) => revObs.observe(sec));
   }
 
   // 5. TRỢ LÝ AI NHANH
