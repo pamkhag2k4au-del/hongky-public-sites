@@ -348,9 +348,12 @@
     let totalQty = 0;
     let totalAmt = 0;
     cart.forEach((v) => { totalQty += v.qty; totalAmt += v.qty * v.price; });
-    document.getElementById('cartCount').textContent = totalQty;
-    document.getElementById('cartTotal').textContent = fmt(totalAmt);
+    const countEl = document.getElementById('cartCount');
+    const totalEl = document.getElementById('cartTotal');
     const list = document.getElementById('cartItems');
+    if (countEl) countEl.textContent = totalQty;
+    if (totalEl) totalEl.textContent = fmt(totalAmt);
+    if (!list) return;
     if (!cart.size) {
       list.innerHTML = '<p style="color:#6c5e5a;font-size:14px;">Chưa có món nào trong giỏ.</p>';
       return;
@@ -427,15 +430,17 @@
     e.target.reset();
   });
 
-  fetch('./data/menu-public.json')
-    .then((r) => r.json())
-    .then((data) => {
-      allItems = (data.items || []).filter((x) => x.available !== false);
-      combos = data.combos || [];
-      renderTabs();
-      renderMenu();
-      renderCombos();
-      updateCartUI();
-    })
-    .catch(() => showToast('Không tải được thực đơn, vui lòng tải lại trang.'));
+  if (document.getElementById('categoryShowcaseGrid') || document.getElementById('menuGroupsContainer') || document.getElementById('comboGrid')) {
+    fetch('./data/menu-public.json')
+      .then((r) => r.json())
+      .then((data) => {
+        allItems = (data.items || []).filter((x) => x.available !== false);
+        combos = data.combos || [];
+        renderTabs();
+        renderMenu();
+        renderCombos();
+        updateCartUI();
+      })
+      .catch(() => showToast('Không tải được thực đơn, vui lòng tải lại trang.'));
+  }
 })();
