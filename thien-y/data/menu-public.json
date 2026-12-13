@@ -1,0 +1,305 @@
+{
+  "updated_at": "2026-12-06",
+  "combos": [
+    {
+      "code": "CB-DON",
+      "name": "Combo Đơn (Mì Sủi Cảo Lớn + Nước Sâm)",
+      "original_price": 94000,
+      "price": 79000
+    },
+    {
+      "code": "CB-DIMSUM",
+      "name": "Combo Dimsum (4 xửng Dimsum + Nước Sâm)",
+      "original_price": 202000,
+      "price": 164000
+    },
+    {
+      "code": "CB-GIADINH",
+      "name": "Combo Gia Đình (5 món đặc sắc cho 3–4 người)",
+      "original_price": 316000,
+      "price": 264000
+    }
+  ],
+  "items": [
+    {
+      "code": "SHKC",
+      "name": "SÂM HỒNG KÝ CHAI",
+      "category": "Nước Sâm & Đồ Uống",
+      "price": 22000,
+      "available": true
+    },
+    {
+      "code": "MSC",
+      "name": "Mì Sủi Cảo",
+      "category": "Mì & Hủ Tiếu",
+      "price": 72000,
+      "available": true
+    },
+    {
+      "code": "SCKHONG",
+      "name": "SỦI CẢO KHÔNG",
+      "category": "Sủi Cảo Thủ Công",
+      "price": 72000,
+      "available": true
+    },
+    {
+      "code": "SCSV",
+      "name": "Sủi cảo Size vừa",
+      "category": "Sủi Cảo Thủ Công",
+      "price": 55000,
+      "available": true
+    },
+    {
+      "code": "MSCXX",
+      "name": "MÌ SỦI CẢO XÁ XÍU",
+      "category": "Mì & Hủ Tiếu",
+      "price": 72000,
+      "available": true
+    },
+    {
+      "code": "SCTC",
+      "name": "SỦI CẢO THẬP CẨM",
+      "category": "Sủi Cảo Thủ Công",
+      "price": 99000,
+      "available": true
+    },
+    {
+      "code": "SCK",
+      "name": "SỦI CẢO KHÔ",
+      "category": "Sủi Cảo Thủ Công",
+      "price": 72000,
+      "available": true
+    },
+    {
+      "code": "HCTTY",
+      "name": "Há cảo tôm",
+      "category": "Dimsum Hấp Nóng",
+      "price": 45000,
+      "available": true
+    },
+    {
+      "code": "HTT",
+      "name": "Hồng Trà Tắc",
+      "category": "Nước Sâm & Đồ Uống",
+      "price": 29000,
+      "available": true
+    },
+    {
+      "code": "SCC",
+      "name": "SỦI CẢO CHIÊN",
+      "category": "Sủi Cảo Thủ Công",
+      "price": 72000,
+      "available": true
+    },
+    {
+      "code": "MVT1P4",
+      "name": "MÌ VỊT TIỀM 1/4",
+      "category": "Mì & Hủ Tiếu",
+      "price": 120000,
+      "available": true
+    },
+    {
+      "code": "MSCTC",
+      "name": "MÌ SỦI CẢO THẬP CẨM",
+      "category": "Mì & Hủ Tiếu",
+      "price": 99000,
+      "available": true
+    },
+    {
+      "code": "HCSDTY",
+      "name": "Há Cảo Sò Điệp",
+      "category": "Dimsum Hấp Nóng",
+      "price": 45000,
+      "available": true
+    },
+    {
+      "code": "MVTT",
+      "name": "MÌ VỊT TIỀM THỊT",
+      "category": "Mì & Hủ Tiếu",
+      "price": 82000,
+      "available": true
+    },
+    {
+      "code": "XMT",
+      "name": "Xíu Mại Tôm",
+      "category": "Dimsum Hấp Nóng",
+      "price": 45000,
+      "available": true
+    },
+    {
+      "code": "TRADAO",
+      "name": "TRÀ ĐÀO",
+      "category": "Nước Sâm & Đồ Uống",
+      "price": 39000,
+      "available": true
+    },
+    {
+      "code": "SC3",
+      "name": "SỦI CẢO 3 VIÊN",
+      "category": "Sủi Cảo Thủ Công",
+      "price": 49000,
+      "available": true
+    },
+    {
+      "code": "NUOCSUOI1",
+      "name": "NƯỚC SUỐI",
+      "category": "Nước Sâm & Đồ Uống",
+      "price": 20000,
+      "available": true
+    },
+    {
+      "code": "SCXX",
+      "name": "SỦI CẢO XÁ XÍU",
+      "category": "Sủi Cảo Thủ Công",
+      "price": 104000,
+      "available": true
+    },
+    {
+      "code": "HCTCTY",
+      "name": "HÁ CẢO THANH CUA",
+      "category": "Dimsum Hấp Nóng",
+      "price": 45000,
+      "available": true
+    },
+    {
+      "code": "MSCT",
+      "name": "MÌ SỦI CẢO TÔM",
+      "category": "Mì & Hủ Tiếu",
+      "price": 104000,
+      "available": true
+    },
+    {
+      "code": "BBKSTY",
+      "name": "bánh bao kim sa",
+      "category": "Dimsum Hấp Nóng",
+      "price": 45000,
+      "available": true
+    },
+    {
+      "code": "HTMSCM",
+      "name": "Hủ Tiếu Mềm Sủi Cảo Mực",
+      "category": "Mì & Hủ Tiếu",
+      "price": 104000,
+      "available": true
+    },
+    {
+      "code": "MSCHS",
+      "name": "MÌ SỦI CẢO HẢI SẢN",
+      "category": "Mì & Hủ Tiếu",
+      "price": 104000,
+      "available": true
+    },
+    {
+      "code": "SCHS",
+      "name": "SỦI CẢO HẢI SẢN",
+      "category": "Sủi Cảo Thủ Công",
+      "price": 104000,
+      "available": true
+    },
+    {
+      "code": "MXX",
+      "name": "MÌ XÁ XÍU",
+      "category": "Mì & Hủ Tiếu",
+      "price": 72000,
+      "available": true
+    },
+    {
+      "code": "SCX",
+      "name": "SỦI CẢO XƯƠNG",
+      "category": "Sủi Cảo Thủ Công",
+      "price": 99000,
+      "available": true
+    },
+    {
+      "code": "MTC",
+      "name": "MÌ THẬP CẨM",
+      "category": "Mì & Hủ Tiếu",
+      "price": 72000,
+      "available": true
+    },
+    {
+      "code": "SCT",
+      "name": "SỦI CẢO TÔM",
+      "category": "Sủi Cảo Thủ Công",
+      "price": 104000,
+      "available": true
+    },
+    {
+      "code": "COCA1",
+      "name": "COCA",
+      "category": "Nước Sâm & Đồ Uống",
+      "price": 27000,
+      "available": true
+    },
+    {
+      "code": "BBXXTY",
+      "name": "Bánh Bao Xá Xíu",
+      "category": "Dimsum Hấp Nóng",
+      "price": 45000,
+      "available": true
+    },
+    {
+      "code": "mxxsv",
+      "name": "mì xá xíu Size vừa",
+      "category": "Mì & Hủ Tiếu",
+      "price": 55000,
+      "available": true
+    },
+    {
+      "code": "HTTC",
+      "name": "HỦ TIẾU THẬP CẨM",
+      "category": "Mì & Hủ Tiếu",
+      "price": 72000,
+      "available": true
+    },
+    {
+      "code": "MSCX",
+      "name": "MÌ SỦI CẢO XƯƠNG",
+      "category": "Mì & Hủ Tiếu",
+      "price": 99000,
+      "available": true
+    },
+    {
+      "code": "MSCTV",
+      "name": "MÌ SỦI CẢO THỊT VỊT",
+      "category": "Mì & Hủ Tiếu",
+      "price": 104000,
+      "available": true
+    },
+    {
+      "code": "HTMM",
+      "name": "Hủ Tiếu Mềm Mực",
+      "category": "Mì & Hủ Tiếu",
+      "price": 82000,
+      "available": true
+    },
+    {
+      "code": "SCM",
+      "name": "SỦI CẢO MỰC",
+      "category": "Sủi Cảo Thủ Công",
+      "price": 90000,
+      "available": true
+    },
+    {
+      "code": "CAMVAT",
+      "name": "CAM VẮT",
+      "category": "Nước Sâm & Đồ Uống",
+      "price": 28000,
+      "available": true
+    },
+    {
+      "code": "HTMXX",
+      "name": "Hủ Tiếu Mềm Xá Xíu",
+      "category": "Mì & Hủ Tiếu",
+      "price": 72000,
+      "available": true
+    },
+    {
+      "code": "MIXUONG",
+      "name": "MÌ XƯƠNG",
+      "category": "Mì & Hủ Tiếu",
+      "price": 72000,
+      "available": true
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hồng Ký Group — Cổng Moodboard Quản Trị & Theo Dõi Công Việc</title>
+  <meta name="description" content="Cổng Moodboard Quản trị & Theo dõi Công việc Public-Safe của Hồng Ký Group và Sủi Cảo Thiên Ý." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-lockup">
+        <div class="brand-seal" aria-hidden="true">HK</div>
+        <div>
+          <p class="brand-eyebrow">HỒNG KÝ GROUP · TẦNG 1 PUBLIC-SAFE</p>
+          <h1 class="brand-title">Cổng Moodboard Quản Trị &amp; Tiến Độ</h1>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <a href="https://docs.google.com/spreadsheets/d/1z5kPLUzkv0J7yoKm_MTCw_sb8cL4hyWnLPPtyLzwCA0/edit" target="_blank" rel="noopener" class="btn-ghost" style="text-decoration:none;background:#9E1B24;color:#fff;border-color:#9E1B24;font-weight:700;" title="Mở Google Sheet Hàng Đợi Yêu Cầu Quản Lý">
+          📋 Gửi Yêu Cầu (Sheet)
+        </a>
+        <a href="https://lms.hongkymigia.vn" target="_blank" rel="noopener" class="btn-ghost" style="text-decoration:none;" title="Mở Hồng Ký LMS Đào tạo">
+          🎓 LMS
+        </a>
+        <a href="../thien-y/" class="btn-ghost" style="text-decoration:none;" title="Mở Website Sủi Cảo Thiên Ý">
+          🥟 Web Thiên Ý
+        </a>
+        <label class="role-select-wrap" for="roleSelect">
+          <span class="role-label">Góc nhìn</span>
+          <select id="roleSelect" class="role-select" aria-label="Chọn vai trò quản trị"></select>
+        </label>
+        <button id="refreshBtn" class="btn-ghost" type="button" title="Tải lại trạng thái mới nhất">
+          <span aria-hidden="true">↻</span> Làm mới
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero-band" aria-label="Tổng quan cổng quản trị">
+      <div class="hero-copy">
+        <div class="badge-row">
+          <span class="pill pill-safe">● Public-Safe Verified</span>
+          <span id="dataSourceBadge" class="pill pill-neutral">Đang đồng bộ...</span>
+          <span id="lastUpdatedBadge" class="pill pill-neutral">Cập nhật: --</span>
+        </div>
+        <h2 class="hero-heading">Điều hành trực quan, đồng bộ ấn phẩm &amp; tiến độ toàn chuỗi</h2>
+        <p id="roleScopeText" class="hero-desc">
+          Không gian xem chung an toàn dành cho TGĐ, OM, AM, QLCN, Bếp trưởng và Marketing. Dữ liệu tài chính, nhân sự nhạy cảm và khóa hệ thống được tách lớp hoàn toàn tại Tầng 2.
+        </p>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid">
+        <article class="kpi-card">
+          <span class="kpi-label">Ấn phẩm Moodboard</span>
+          <strong class="kpi-value" id="kpiMoodboard">0</strong>
+          <span class="kpi-sub">Sẵn sàng duyệt &amp; triển khai</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Công việc hoàn thành</span>
+          <strong class="kpi-value kpi-success" id="kpiDone">0</strong>
+          <span class="kpi-sub" id="kpiTasksTotal">Trên tổng số đầu việc</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Chi nhánh chuẩn</span>
+          <strong class="kpi-value kpi-gold" id="kpiBranches">0</strong>
+          <span class="kpi-sub">Đã loại bỏ CN4 Phú Nhuận</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Ứng dụng hệ sinh thái</span>
+          <strong class="kpi-value" id="kpiApps">0</strong>
+          <span class="kpi-sub">Phân tầng bảo mật rõ ràng</span>
+        </article>
+      </div>
+    </section>
+
+    <nav class="tab-bar" role="tablist" aria-label="Các phân mục cổng quản trị">
+      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-moodboard" id="tab-moodboard" data-tab="moodboard" type="button">
+        <span class="tab-num">01</span> Moodboard &amp; Ấn phẩm mới
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-tasks" id="tab-tasks" data-tab="tasks" type="button">
+        <span class="tab-num">02</span> Theo dõi Công việc
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-promos" id="tab-promos" data-tab="promos" type="button">
+        <span class="tab-num">03</span> Lịch CTKM &amp; Hotline chuẩn
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-ecosystem" id="tab-ecosystem" data-tab="ecosystem" type="button">
+        <span class="tab-num">04</span> Phân quyền &amp; Hệ sinh thái
+      </button>
+    </nav>
+
+    <!-- TAB 1: MOODBOARD -->
+    <section id="panel-moodboard" class="tab-panel active" role="tabpanel" aria-labelledby="tab-moodboard">
+      <div class="section-head">
+        <div>
+          <h3>Moodboard Nhận diện &amp; Ấn phẩm mới</h3>
+          <p>Tổng hợp bộ ấn phẩm chiến dịch Thiên Ý &amp; Hồng Ký Mì Gia theo quy chuẩn tối giản, sang trọng.</p>
+        </div>
+        <div class="chip-group" id="moodboardFilters" role="group" aria-label="Lọc danh mục ấn phẩm"></div>
+      </div>
+
+      <div class="moodboard-grid" id="moodboardGrid"></div>
+
+      <div class="guideline-strip">
+        <div class="guideline-item">
+          <h4>Bảng màu thương hiệu</h4>
+          <div class="swatches">
+            <span class="swatch"><i style="background:#9E1B24"></i>Đỏ Hồng Ký #9E1B24</span>
+            <span class="swatch"><i style="background:#C8922E"></i>Vàng Kim #C8922E</span>
+            <span class="swatch"><i style="background:#FAF7F2;border:1px solid #d6cbb9"></i>Kem Ấm #FAF7F2</span>
+            <span class="swatch"><i style="background:#1F1A17"></i>Mực Than #1F1A17</span>
+          </div>
+        </div>
+        <div class="guideline-item">
+          <h4>Quy chuẩn in ấn bắt buộc</h4>
+          <p>Tắt Borderless trên máy in Brother T530DW (<code>A4 Landscape · Fit to page</code>), chừa lề dưới QR ≥ 4,2mm, chỉ dùng logo PNG nền trong suốt.</p>
+        </div>
+        <div class="guideline-item">
+          <h4>Quy chuẩn thông tin liên hệ</h4>
+          <p>CSKH duy nhất <strong>076.922.6264</strong> · CN1 <strong>028 6675 6665</strong> · Thiên Ý <strong>0981.645.670</strong>. Loại bỏ hoàn toàn <em>1900 7129</em> và <em>CN4 Phú Nhuận</em>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TASKS -->
+    <section id="panel-tasks" class="tab-panel" role="tabpanel" aria-labelledby="tab-tasks" hidden>
+      <div class="section-head">
+        <div>
+          <h3>Theo dõi Công việc đã hoàn thành &amp; Đang chạy</h3>
+          <p>Lọc nhanh theo bộ phận và trạng thái. Mọi dữ liệu cá nhân/tài chính nhạy cảm đã được ẩn tự động.</p>
+        </div>
+        <div class="task-search-wrap">
+          <input id="taskSearch" type="search" class="search-input" placeholder="Tìm đầu việc, mã chiến dịch..." aria-label="Tìm kiếm công việc" />
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="chip-group" id="deptFilters" role="group" aria-label="Lọc theo bộ phận"></div>
+        <div class="chip-group" id="statusFilters" role="group" aria-label="Lọc theo trạng thái"></div>
+      </div>
+
+      <div class="progress-summary" id="taskProgressSummary"></div>
+      <div class="task-list" id="taskList"></div>
+    </section>
+
+    <!-- TAB 3: PROMOS & HOTLINES -->
+    <section id="panel-promos" class="tab-panel" role="tabpanel" aria-labelledby="tab-promos" hidden>
+      <div class="compliance-banner">
+        <strong>Chuẩn hóa Danh bạ &amp; Hotline (12/12/2026):</strong>
+        Hệ thống đã tự động loại bỏ <strong>CN4 Phú Nhuận</strong> (đã ngừng hoạt động) và đầu số cũ <strong>1900 7129</strong>.
+        Mọi ấn phẩm, chatbot và chi nhánh sử dụng CSKH chuẩn <strong>076.922.6264</strong>.
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h3>Lịch Chương trình Khuyến mãi (CTKM)</h3>
+          <p>Thể lệ áp dụng theo quy chuẩn mã M3 KiotViet (trần giảm tối đa 200.000đ/hóa đơn trừ gói Mua 5 Tặng 1).</p>
+        </div>
+      </div>
+      <div class="promo-grid" id="promoGrid"></div>
+
+      <div class="section-head section-head-spaced">
+        <div>
+          <h3>Danh bạ Hotline Chuẩn các Chi nhánh</h3>
+          <p>Bấm vào số điện thoại để sao chép nhanh gửi khách hàng hoặc đối tác.</p>
+        </div>
+        <div class="cskh-pill">
+          CSKH Toàn hệ thống: <button type="button" class="copy-phone-btn" data-copy="076.922.6264">076.922.6264</button>
+        </div>
+      </div>
+      <div class="branch-grid" id="branchGrid"></div>
+    </section>
+
+    <!-- TAB 4: ROLES & ECOSYSTEM -->
+    <section id="panel-ecosystem" class="tab-panel" role="tabpanel" aria-labelledby="tab-ecosystem" hidden>
+      <div class="section-head">
+        <div>
+          <h3>Kiến trúc Phân tầng Bảo mật &amp; Phân quyền</h3>
+          <p>Bảo vệ tuyệt đối dữ liệu doanh thu, thuế, quỹ tiền mặt, hồ sơ nhân sự và khóa API tại Tầng 2.</p>
+        </div>
+      </div>
+
+      <div class="security-split">
+        <article class="security-card tier-1">
+          <div class="security-card-head">
+            <span class="pill pill-safe">Tầng 1 · Public-Safe</span>
+            <h4>Cho phép hiển thị công khai nội bộ</h4>
+          </div>
+          <ul id="tier1List" class="check-list"></ul>
+        </article>
+        <article class="security-card tier-2">
+          <div class="security-card-head">
+            <span class="pill pill-locked">Tầng 2 · Nội bộ LAN + GitHub Private + Drive</span>
+            <h4>Tuyệt đối KHÔNG đưa lên cổng này</h4>
+          </div>
+          <ul id="tier2List" class="block-list"></ul>
+        </article>
+      </div>
+
+      <div class="section-head section-head-spaced">
+        <div>
+          <h3>Ma trận Phân quyền 6 Cấp bậc Quản trị</h3>
+          <p>Phạm vi xem nhanh tương ứng từng vai trò vận hành trong hệ thống Hồng Ký Group.</p>
+        </div>
+      </div>
+      <div class="roles-grid" id="rolesGrid"></div>
+
+      <div class="section-head section-head-spaced">
+        <div>
+          <h3>Sổ tay SOP 3S/4C &amp; Liên kết nhanh Hệ sinh thái</h3>
+          <p>Lối vào nhanh các cổng Tầng 1 công khai và quy chuẩn vận hành thường trực cho quản lý chi nhánh.</p>
+        </div>
+      </div>
+      <div class="roles-grid" id="sopQuickGrid"></div>
+
+      <div class="section-head section-head-spaced">
+        <div>
+          <h3>Trạng thái Hệ sinh thái Đa ứng dụng</h3>
+          <p>Đồng bộ tự động từ <code>hub-status.json</code> (chỉ trạng thái vận hành chung, không hiển thị thông tin nhạy cảm).</p>
+        </div>
+      </div>
+      <div class="ecosystem-grid" id="ecosystemGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Hồng Ký Group</strong> · Cổng Moodboard Quản trị &amp; Tiến độ (Tầng 1 Public-Safe)</p>
+      <p>CSKH: <strong>076.922.6264</strong> · CN1: <strong>028 6675 6665</strong> · Sủi Cảo Thiên Ý: <strong>0981.645.670</strong></p>
+    </div>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <p id="modalEyebrow" class="modal-eyebrow"></p>
+          <h3 id="modalTitle"></h3>
+        </div>
+        <button id="modalCloseBtn" class="btn-icon" type="button" aria-label="Đóng hộp thoại">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

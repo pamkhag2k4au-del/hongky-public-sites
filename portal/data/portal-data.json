@@ -1,0 +1,535 @@
+{
+  "meta": {
+    "portalName": "Cổng Quản Trị & Moodboard Hồng Ký Group",
+    "version": "1.0.0-public-safe",
+    "updatedAt": "2026-12-13T18:45:00+07:00",
+    "securityTier": "Tầng 1 — Public-Safe (Chỉ thông tin điều hành công khai, không dữ liệu nhạy cảm)",
+    "cskhHotline": "076.922.6264",
+    "excludedBranches": [
+      "CN4 PHU NHUAN"
+    ],
+    "deprecatedHotlines": [
+      "1900 7129"
+    ]
+  },
+  "summary": {
+    "moodboardCount": 6,
+    "tasksTotal": 13,
+    "tasksDone": 7,
+    "activeBranches": 7,
+    "ecosystemApps": 7
+  },
+  "sopQuickLinks": [
+    {
+      "id": "link-yeu-cau-sheet",
+      "tag": "Hàng đợi AI",
+      "title": "Google Sheet — Hàng Đợi Yêu Cầu Quản Lý",
+      "description": "Cổng gửi yêu cầu vận hành chính thức cho OM/AM/QLCN/Kế toán/Bếp (duyệt 11:00 & 17:00, AI đọc & cập nhật trực tiếp).",
+      "url": "https://docs.google.com/spreadsheets/d/1z5kPLUzkv0J7yoKm_MTCw_sb8cL4hyWnLPPtyLzwCA0/edit",
+      "cta": "Mở Sheet Yêu Cầu"
+    },
+    {
+      "id": "sop-3s-4c",
+      "tag": "LMS Đào tạo",
+      "title": "Hồng Ký LMS — Quy chuẩn 3S/4C & Khảo thí",
+      "description": "Sàng lọc – Sắp xếp – Sạch sẽ trước mở ca; Chào – Cười – Chăm sóc – Cảm ơn trong suốt ca phục vụ. Tra cứu SOP tĩnh qua NotebookLM.",
+      "url": "https://lms.hongkymigia.vn",
+      "cta": "Mở Hồng Ký LMS"
+    },
+    {
+      "id": "link-thien-y",
+      "tag": "Public Web",
+      "title": "Website Sủi Cảo Thiên Ý",
+      "description": "Thực đơn công khai 40 món, ưu đãi khai trương 14/12–28/12/2026 và thông tin quán B4/21 Trần Đại Nghĩa (GitHub Pages 24/7).",
+      "url": "../thien-y/",
+      "cta": "Mở Web Thiên Ý"
+    },
+    {
+      "id": "sop-huy-bill",
+      "tag": "Kiểm soát R2",
+      "title": "Quy trình Hủy bill & Camera ROI Guard",
+      "description": "Mọi thao tác hủy bill/giảm giá cần lý do minh bạch & xác nhận QLCN; hệ thống Camera ROI tự cắt clip 60s khi phát hiện bất thường POS.",
+      "url": "https://lms.hongkymigia.vn",
+      "cta": "Xem quy trình chuẩn"
+    }
+  ],
+  "roles": [
+    {
+      "id": "all",
+      "label": "Tất cả vai trò",
+      "short": "Tất cả",
+      "tier": "Tầng 1 Public-Safe",
+      "scope": "Xem toàn bộ Moodboard ấn phẩm, tiến độ công việc công khai, lịch CTKM và trạng thái hệ sinh thái."
+    },
+    {
+      "id": "tgd",
+      "label": "Tổng Giám Đốc (TGĐ)",
+      "short": "TGĐ",
+      "tier": "Tầng 1 + Tầng 2 (GitHub Private & Nội bộ LAN)",
+      "scope": "Duyệt tổng thể chiến dịch, ấn phẩm, phân quyền R2 và truy cập Web Hub 5173 nội bộ."
+    },
+    {
+      "id": "om",
+      "label": "Quản lý Vận hành (OM)",
+      "short": "OM",
+      "tier": "Tầng 1 Public-Safe",
+      "scope": "Theo dõi tiến độ liên phòng ban, lịch CTKM toàn chuỗi, tiêu chuẩn SOP 3S/4C và trạng thái hệ thống."
+    },
+    {
+      "id": "am",
+      "label": "Quản lý Khu vực (AM)",
+      "short": "AM",
+      "tier": "Tầng 1 Public-Safe",
+      "scope": "Kiểm tra triển khai POSM tại chi nhánh, lịch khuyến mãi và cập nhật nhân sự/vận hành."
+    },
+    {
+      "id": "qlcn",
+      "label": "Quản lý Chi nhánh (QLCN)",
+      "short": "QLCN",
+      "tier": "Tầng 1 Public-Safe",
+      "scope": "Tra cứu hotline chuẩn, thể lệ CTKM, quy chuẩn trưng bày ấn phẩm và nhắc việc chi nhánh."
+    },
+    {
+      "id": "bep",
+      "label": "Bếp trưởng",
+      "short": "Bếp trưởng",
+      "tier": "Tầng 1 Public-Safe",
+      "scope": "Theo dõi tiến độ chuẩn hóa BOM v2.2, thực đơn chiến dịch mới và trạng thái hệ thống Bếp KDS."
+    },
+    {
+      "id": "marketing",
+      "label": "Marketing & Thiết kế",
+      "short": "Marketing",
+      "tier": "Tầng 1 Public-Safe",
+      "scope": "Quản lý Moodboard ấn phẩm, quy chuẩn in ấn/nhận diện, Video Series và lịch đăng kênh."
+    }
+  ],
+  "moodboard": [
+    {
+      "id": "mb-banner-thien-y",
+      "title": "Banner Sủi Cảo Thiên Ý 7.5m × 1.2m",
+      "subtitle": "Bản v3 Đặc Sắc · Mặt tiền khai trương & CTKM",
+      "category": "In ấn & POSM",
+      "brand": "Sủi Cảo Thiên Ý",
+      "status": "Hoàn thành",
+      "date": "12/12/2026",
+      "dimensions": "7,5m × 1,2m (Bạt Hiflex)",
+      "accent": "#9E1B24",
+      "accentSecondary": "#D49B35",
+      "folderRef": "hk-marketing/Banner-Thien-Y-7m5x1m2-12-12-2026/",
+      "highlights": [
+        "Nền AI liền mạch không đóng khung vuông, logo tách nền PNG trong suốt",
+        "Đúng địa chỉ B4/21 Trần Đại Nghĩa · Hotline 0981.645.670 · CSKH 076.922.6264",
+        "Áp dụng giai đoạn ưu đãi 14/12 – 28/12/2026"
+      ],
+      "roles": ["tgd", "om", "am", "qlcn", "marketing"]
+    },
+    {
+      "id": "mb-toroi-a5",
+      "title": "Tờ rơi A5 2 Mặt Sủi Cảo Thiên Ý",
+      "subtitle": "Bản in phát khu vực Bình Chánh & Trần Đại Nghĩa",
+      "category": "In ấn & POSM",
+      "brand": "Sủi Cảo Thiên Ý",
+      "status": "Hoàn thành",
+      "date": "10/12/2026",
+      "dimensions": "A5 (148 × 210mm) · 2 mặt",
+      "accent": "#B91C1C",
+      "accentSecondary": "#F59E0B",
+      "folderRef": "hk-marketing/To-Roi-A5-2-Mat-Thien-Y-10-12-2026/",
+      "highlights": [
+        "Tích hợp mã QR Zalo OA & Fanpage Facebook sắc nét",
+        "Trình bày món signature Sủi cảo, Mì khô, Dimsum dễ đọc",
+        "Đã kiểm duyệt đúng 2 hotline chuẩn, loại bỏ thông tin cũ"
+      ],
+      "roles": ["tgd", "om", "am", "qlcn", "marketing"]
+    },
+    {
+      "id": "mb-thankyou-card",
+      "title": "Thank You Card Thiên Ý (9 thẻ / A4)",
+      "subtitle": "Thẻ cảm ơn đính kèm đơn mang về & tại bàn",
+      "category": "In ấn & POSM",
+      "brand": "Sủi Cảo Thiên Ý",
+      "status": "Hoàn thành",
+      "date": "12/12/2026",
+      "dimensions": "9 thẻ/A4 Landscape · Fit to page",
+      "accent": "#7F1D1D",
+      "accentSecondary": "#C8922E",
+      "folderRef": "hk-marketing/Thank-You-Card-Thien-Y-12-12-2026/",
+      "highlights": [
+        "Tối ưu máy in Brother T530DW (tắt Borderless, chừa lề dưới ≥ 4,2mm)",
+        "Cụm QR Zalo OA + Facebook rõ chữ không bị cắt mép khi in",
+        "Tông kem ấm tối giản, đồng bộ bộ nhận diện Thiên Ý"
+      ],
+      "roles": ["tgd", "om", "qlcn", "marketing"]
+    },
+    {
+      "id": "mb-voucher-20-q2",
+      "title": "Voucher Giảm 20% CN Quận 2 (v2 Nền Món Ăn)",
+      "subtitle": "Ấn phẩm kích cầu quay lại · 6 tấm/A4",
+      "category": "In ấn & POSM",
+      "brand": "Hồng Ký Mì Gia",
+      "status": "Chờ chốt mã",
+      "date": "12/12/2026",
+      "dimensions": "6 tấm/A4 · Nền ảnh món thật",
+      "accent": "#9A3412",
+      "accentSecondary": "#EAB308",
+      "folderRef": "hk-marketing/Voucher-Giam-20-Toan-He-Thong-09-12-2026/",
+      "highlights": [
+        "Áp dụng quy chuẩn CTKM mã M3 KiotViet, trần giảm tối đa 200.000đ/HĐ",
+        "Phiên bản v2 nền món ăn thật tăng độ hấp dẫn thị giác",
+        "Đang chờ chốt lô phát hành 60 hoặc 120 mã trên KiotViet"
+      ],
+      "roles": ["tgd", "om", "am", "qlcn", "marketing"]
+    },
+    {
+      "id": "mb-web-thien-y",
+      "title": "Website Sủi Cảo Thiên Ý (Mì Cay Seoul Style)",
+      "subtitle": "Cổng thực đơn & ưu đãi công khai · Mobile-First",
+      "category": "Digital & Web",
+      "brand": "Sủi Cảo Thiên Ý",
+      "status": "Đang nâng cấp",
+      "date": "12/12/2026",
+      "dimensions": "Responsive Web · GitHub Pages",
+      "accent": "#881337",
+      "accentSecondary": "#D97706",
+      "folderRef": "web-sui-cao-thien-y/",
+      "highlights": [
+        "Giao diện hiện đại phong cách chuỗi F&B chuyên nghiệp",
+        "Tách lớp 100% khỏi Web Điều hành nội bộ 5173 — an toàn public",
+        "Hiển thị đầy đủ thực đơn, bản đồ B4/21 Trần Đại Nghĩa & nút đặt bàn"
+      ],
+      "roles": ["tgd", "om", "am", "qlcn", "bep", "marketing"]
+    },
+    {
+      "id": "mb-video-series-01",
+      "title": "Video Series 01 — Test 7 Ngày (7 tập 9:16)",
+      "subtitle": "Chuỗi clip ngắn TikTok · Reels · YouTube Shorts",
+      "category": "Video Series",
+      "brand": "Hồng Ký Group",
+      "status": "Hoàn thành",
+      "date": "12/12/2026",
+      "dimensions": "1080 × 1920 (9:16) · 7 tập",
+      "accent": "#1E293B",
+      "accentSecondary": "#E11D48",
+      "folderRef": "hk-marketing/xao-nau-video/series-01-test-7-ngay/",
+      "highlights": [
+        "Trọn bộ 7 tập định dạng dọc chuẩn đa nền tảng ngắn",
+        "Quy trình sản xuất nhanh kết hợp kịch bản & duyệt trước khi đăng",
+        "Sẵn sàng lên lịch phủ sóng nhận diện thương hiệu cuối năm"
+      ],
+      "roles": ["tgd", "om", "marketing"]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t-01",
+      "title": "Hoàn thiện bộ ấn phẩm khai trương Sủi Cảo Thiên Ý (Banner 7.5m, Tờ rơi A5, Thank You Card)",
+      "department": "Marketing",
+      "status": "Hoàn thành",
+      "date": "12/12/2026",
+      "ownerRole": "Marketing",
+      "summary": "Đã xuất đủ file in chuẩn màu, nền liền mạch, kiểm tra lề in Brother T530DW và đúng hotline mới."
+    },
+    {
+      "id": "t-02",
+      "title": "Hoàn thiện Video Series 01 (7 tập dọc 9:16) cho TikTok & Fanpage",
+      "department": "Marketing",
+      "status": "Hoàn thành",
+      "date": "12/12/2026",
+      "ownerRole": "Marketing",
+      "summary": "Đủ 7 tập test 7 ngày kèm kịch bản và khung caption theo bộ nhận diện Hồng Ký Group."
+    },
+    {
+      "id": "t-03",
+      "title": "Nâng cấp giao diện Website Sủi Cảo Thiên Ý phong cách chuỗi hiện đại",
+      "department": "Marketing",
+      "status": "Đang chạy",
+      "date": "12/12/2026",
+      "ownerRole": "Marketing",
+      "summary": "Chuẩn hóa bố cục responsive, cập nhật chương trình ưu đãi 14/12–28/12/2026 và nút liên hệ nhanh."
+    },
+    {
+      "id": "t-04",
+      "title": "Chốt lô phát hành Voucher Giảm 20% CN Quận 2 (60/120 mã M3)",
+      "department": "Marketing",
+      "status": "Chờ duyệt",
+      "date": "12/12/2026",
+      "ownerRole": "TGĐ · QLCN",
+      "summary": "Thiết kế 6 tấm/A4 nền món ăn đã sẵn sàng; chờ chốt số lượng mã phát hành trên KiotViet."
+    },
+    {
+      "id": "t-05",
+      "title": "Rà soát & đề xuất tinh gọn 1.083 mã hàng KiotViet khớp BOM v2.2",
+      "department": "Vận hành/KiotViet",
+      "status": "Chờ duyệt",
+      "date": "12/12/2026",
+      "ownerRole": "OM · Bếp trưởng",
+      "summary": "Đã phân loại nhóm mã trùng tên, tách quy cách ĐVT và mã CCDC; trình Phương án A/B không xóa cứng mã cũ."
+    },
+    {
+      "id": "t-06",
+      "title": "Rà soát phân quyền tài khoản thu ngân chi nhánh (Cảnh báo R2)",
+      "department": "Vận hành/KiotViet",
+      "status": "Chờ duyệt",
+      "date": "12/12/2026",
+      "ownerRole": "TGĐ · OM",
+      "summary": "Kiểm soát chặt nguyên tắc không cấp quyền sửa giá nhập hoặc tắt thuế VAT cho tài khoản thu ngân."
+    },
+    {
+      "id": "t-07",
+      "title": "Cập nhật danh bạ chuẩn: bỏ CN4 Phú Nhuận đã đóng & thay 1900 7129",
+      "department": "Vận hành/KiotViet",
+      "status": "Hoàn thành",
+      "date": "12/12/2026",
+      "ownerRole": "OM · QLCN",
+      "summary": "Đồng bộ hotline CSKH 076.922.6264, CN1 028 6675 6665 và Thiên Ý 0981.645.670 trên toàn bộ tài liệu."
+    },
+    {
+      "id": "t-08",
+      "title": "Tiếp nhận hồ sơ nhân sự mới & mở vùng chấm công GPS chi nhánh",
+      "department": "Nhân sự/1Office",
+      "status": "Hoàn thành",
+      "date": "12/12/2026",
+      "ownerRole": "AM · QLCN",
+      "summary": "Hoàn tất hồ sơ nhân sự mới, hợp đồng thử việc và cấu hình vùng chấm công GPS Trần Đại Nghĩa; chờ Admin tổng cấp tài khoản đăng nhập."
+    },
+    {
+      "id": "t-09",
+      "title": "Vận hành cổng Đào tạo & Khảo thí nội bộ Hồng Ký LMS 24/7",
+      "department": "Nhân sự/1Office",
+      "status": "Hoàn thành",
+      "date": "10/12/2026",
+      "ownerRole": "OM · QLCN",
+      "summary": "Cổng lms.hongkymigia.vn chạy ổn định HTTPS, hỗ trợ nhân sự ôn tập quy trình 3S/4C và thi chứng nhận."
+    },
+    {
+      "id": "t-10",
+      "title": "Nộp duyệt mẫu ZNS Chúc Mừng Sinh Nhật Hội Viên tối ưu chi phí",
+      "department": "Zalo OA/ZNS",
+      "status": "Đang chạy",
+      "date": "12/12/2026",
+      "ownerRole": "Marketing · OM",
+      "summary": "Đã gửi duyệt mẫu chuẩn mới (ID 682609) tiết kiệm chi phí gửi; bộ worker đa thương hiệu đã vượt 12/12 bài kiểm thử."
+    },
+    {
+      "id": "t-11",
+      "title": "Chuẩn hóa kịch bản Chatbot Zalo OA theo danh bạ chi nhánh mới",
+      "department": "Zalo OA/ZNS",
+      "status": "Hoàn thành",
+      "date": "12/12/2026",
+      "ownerRole": "Marketing",
+      "summary": "Loại bỏ CN4 Phú Nhuận và đầu số cũ 1900 7129 khỏi luồng trả lời tự động."
+    },
+    {
+      "id": "t-12",
+      "title": "Xây dựng Cổng Moodboard Quản trị Public-Safe & chuẩn xuất trạng thái Hub",
+      "department": "Tự động hóa",
+      "status": "Hoàn thành",
+      "date": "12/12/2026",
+      "ownerRole": "TGĐ · OM",
+      "summary": "Phân tách 2 tầng bảo mật rõ ràng, kết nối dữ liệu trạng thái chung không rò rỉ dữ liệu tài chính hay cá nhân."
+    },
+    {
+      "id": "t-13",
+      "title": "Cập nhật bộ quy tắc & kỹ năng vận hành AI sau phiên 11–12/12/2026",
+      "department": "Tự động hóa",
+      "status": "Chờ duyệt",
+      "date": "12/12/2026",
+      "ownerRole": "TGĐ",
+      "summary": "Tổng hợp đề xuất tối ưu vệ sinh tab trình duyệt, quy chuẩn in ấn, ZNS và an toàn phân quyền."
+    }
+  ],
+  "promotions": [
+    {
+      "id": "promo-thien-y",
+      "name": "Ưu Đãi Khai Trương Sủi Cảo Thiên Ý",
+      "branchScope": "Thiên Ý Trần Đại Nghĩa (B4/21)",
+      "period": "14/12/2026 – 28/12/2026",
+      "status": "Sắp chạy",
+      "codeRule": "Mã M3 KiotViet · Trần giảm tối đa 200.000đ/HĐ",
+      "channels": "Banner 7.5m, Tờ rơi A5, Thank You Card, Website Thiên Ý",
+      "note": "Áp dụng tại chỗ & mang về theo thể lệ niêm yết tại quán."
+    },
+    {
+      "id": "promo-q2-voucher",
+      "name": "Voucher Giảm 20% Toàn Hệ Thống / CN Quận 2",
+      "branchScope": "CN6 Quận 2 & hệ thống áp dụng",
+      "period": "Tháng 12/2026",
+      "status": "Chờ chốt mã",
+      "codeRule": "Mã M3 KiotViet · Trần giảm tối đa 200.000đ/HĐ",
+      "channels": "Voucher giấy 6 tấm/A4 (v2 nền món ăn)",
+      "note": "Không áp dụng đồng thời các CTKM giảm % khác."
+    },
+    {
+      "id": "promo-q2-combo",
+      "name": "CN Quận 2 — Giảm 15% & Mua 5 Tặng 1",
+      "branchScope": "CN6 Quận 2",
+      "period": "Tháng 12/2026",
+      "status": "Đang chạy",
+      "codeRule": "Giảm 15% theo trần 200K · Mua 5 Tặng 1 KHÔNG áp trần 200K",
+      "channels": "Bạt ngang 2m × 1.2m, Poster & Fanpage",
+      "note": "Đã chốt quy chuẩn riêng cho chương trình Mua 5 Tặng 1."
+    },
+    {
+      "id": "promo-tl-giovang",
+      "name": "CN Tên Lửa — Giờ Vàng Tháng 12",
+      "branchScope": "CN2 Tên Lửa",
+      "period": "Tháng 12/2026",
+      "status": "Đang chạy",
+      "codeRule": "Mã M3 KiotViet · Trần giảm tối đa 200.000đ/HĐ",
+      "channels": "Bạt dọc 1.2m × 2m, Poster tại bàn & Fanpage",
+      "note": "Đồng bộ lịch đăng bài Fanpage và POSM tại chi nhánh."
+    }
+  ],
+  "branches": [
+    {
+      "code": "CN1",
+      "name": "CN 1 Trần Đại Nghĩa",
+      "brand": "Hồng Ký Mì Gia",
+      "address": "Số 1 Trần Đại Nghĩa, Xã Tân Nhựt, Bình Chánh, TP.HCM",
+      "hotline": "028 6675 6665",
+      "cskh": "076.922.6264",
+      "status": "Đang hoạt động",
+      "note": "Tách biệt vận hành với Sủi Cảo Thiên Ý."
+    },
+    {
+      "code": "TY-TDN",
+      "name": "Sủi Cảo Thiên Ý Trần Đại Nghĩa",
+      "brand": "Sủi Cảo Thiên Ý",
+      "address": "B4/21 Trần Đại Nghĩa, Xã Tân Nhựt, Bình Chánh, TP.HCM",
+      "hotline": "0981.645.670",
+      "cskh": "076.922.6264",
+      "status": "Đang hoạt động",
+      "note": "Cơ sở trọng điểm chiến dịch khai trương 14/12–28/12/2026."
+    },
+    {
+      "code": "CN2",
+      "name": "CN 2 Tên Lửa",
+      "brand": "Hồng Ký Mì Gia",
+      "address": "Khu vực Tên Lửa, Bình Tân, TP.HCM",
+      "hotline": "076.922.6264",
+      "cskh": "076.922.6264",
+      "status": "Đang hoạt động",
+      "note": "Liên hệ qua đầu mối CSKH chuẩn."
+    },
+    {
+      "code": "CN3",
+      "name": "CN 3 Quận 1",
+      "brand": "Hồng Ký Mì Gia",
+      "address": "Khu vực Quận 1, TP.HCM",
+      "hotline": "076.922.6264",
+      "cskh": "076.922.6264",
+      "status": "Đang hoạt động",
+      "note": "Dùng trực tiếp số CSKH 076.922.6264."
+    },
+    {
+      "code": "CN5",
+      "name": "CN 5 Âu Cơ",
+      "brand": "Hồng Ký Mì Gia",
+      "address": "Khu vực Âu Cơ, Quận 11, TP.HCM",
+      "hotline": "076.922.6264",
+      "cskh": "076.922.6264",
+      "status": "Đang hoạt động",
+      "note": "Đã áp dụng tiêu chuẩn kiểm soát quyền thu ngân R2."
+    },
+    {
+      "code": "CN6",
+      "name": "CN 6 Quận 2",
+      "brand": "Hồng Ký Mì Gia",
+      "address": "Khu vực Quận 2 (TP. Thủ Đức), TP.HCM",
+      "hotline": "076.922.6264",
+      "cskh": "076.922.6264",
+      "status": "Đang hoạt động",
+      "note": "Đang triển khai CTKM Giảm 15%, Mua 5 Tặng 1 & Voucher 20%."
+    },
+    {
+      "code": "KHO",
+      "name": "Kho Tổng & Kho Sản Xuất",
+      "brand": "Hồng Ký Group",
+      "address": "Hệ thống cung ứng nội bộ Hồng Ký",
+      "hotline": "076.922.6264",
+      "cskh": "076.922.6264",
+      "status": "Đang hoạt động",
+      "note": "Đang đối chiếu chuẩn hóa định lượng BOM v2.2."
+    }
+  ],
+  "ecosystem": [
+    {
+      "id": "app-portal",
+      "name": "Cổng Moodboard & Quản trị Public-Safe",
+      "tier": "Tầng 1 · Public-Safe",
+      "status": "Sẵn sàng",
+      "health": "online",
+      "audience": "TGĐ, OM, AM, QLCN, Bếp trưởng, Marketing",
+      "description": "Hiển thị ấn phẩm, tiến độ công việc công khai, lịch CTKM, danh bạ hotline chuẩn và lối vào Google Sheet Yêu Cầu Quản Lý. Phát hành 24/7 trên GitHub Pages (0đ)."
+    },
+    {
+      "id": "app-thieny",
+      "name": "Website Sủi Cảo Thiên Ý",
+      "tier": "Tầng 1 · Public-Safe",
+      "status": "Đang hoạt động",
+      "health": "online",
+      "audience": "Khách hàng & Toàn hệ thống",
+      "description": "Web tĩnh công khai giới thiệu thực đơn, ưu đãi khai trương và bản đồ quán. Tách biệt hoàn toàn với hạ tầng nội bộ."
+    },
+    {
+      "id": "app-lms",
+      "name": "Hồng Ký LMS (Đào tạo & Khảo thí)",
+      "tier": "Tầng 1 · Đào tạo nội bộ",
+      "status": "Hoạt động 24/7",
+      "health": "online",
+      "audience": "Toàn thể nhân viên & QLCN",
+      "description": "Cổng đào tạo trực tuyến HTTPS (lms.hongkymigia.vn) phục vụ ôn tập SOP 3S/4C và thi chứng nhận định kỳ."
+    },
+    {
+      "id": "app-zns",
+      "name": "Hệ thống Zalo OA & ZNS Sinh Nhật",
+      "tier": "Tầng 2 · Tự động hóa có kiểm soát",
+      "status": "Chờ duyệt mẫu 682609",
+      "health": "pending",
+      "audience": "Marketing · OM",
+      "description": "Worker đa thương hiệu đã vượt kiểm thử tự động; chờ Zalo phê duyệt mẫu mới để kích hoạt lịch gửi sáng."
+    },
+    {
+      "id": "app-pos",
+      "name": "Hồng Ký POS FnB & Bếp KDS",
+      "tier": "Tầng 2 · Nội bộ cửa hàng",
+      "status": "Nội bộ LAN",
+      "health": "internal",
+      "audience": "QLCN · Thu ngân · Bếp trưởng",
+      "description": "Vận hành bán hàng, điều phối bếp KDS và kiểm soát định lượng món trong mạng nội bộ."
+    },
+    {
+      "id": "app-camera-roi",
+      "name": "Hồng Ký Camera ROI Guard (POS → Camera → Drive)",
+      "tier": "Tầng 2 · Nội bộ LAN + Google Drive",
+      "status": "Đang chạy 5 phút/lần",
+      "health": "online",
+      "audience": "Chỉ TGĐ & Kiểm soát nội bộ",
+      "description": "Tự phát hiện bất thường POS KiotViet (giảm 100%, ghép hủy sau in tạm tính, hủy Card về 0đ), cắt clip 60s + zoom ROI két tiền và đẩy bản tin lên Google Drive."
+    },
+    {
+      "id": "app-hub",
+      "name": "Web Điều Hành Trung Tâm (Control Plane)",
+      "tier": "Tầng 2 · Nội bộ LAN + GitHub Private",
+      "status": "Khóa nội bộ",
+      "health": "locked",
+      "audience": "Chỉ TGĐ & Kế toán trưởng",
+      "description": "Quản lý 16 AI Agent, đối soát doanh thu, hóa đơn thuế, 34 camera và nhân sự. Tách biệt hoàn toàn tại Tầng 2 nội bộ & GitHub Private."
+    }
+  ],
+  "securityBoundaries": {
+    "tier1Allowed": [
+      "Moodboard nhận diện thương hiệu, bản duyệt poster, banner, tờ rơi, video",
+      "Trạng thái tiến độ đầu việc đã hoàn thành / đang chạy / chờ duyệt (đã ẩn dữ liệu cá nhân)",
+      "Lịch CTKM đang áp dụng, quy chuẩn mã M3 và danh bạ hotline chi nhánh chuẩn",
+      "Sổ tay quy trình vận hành SOP 3S/4C và trạng thái chung của hệ sinh thái ứng dụng"
+    ],
+    "tier2Blocked": [
+      "Số điện thoại khách hàng, thông tin CCCD, hợp đồng chi tiết và bảng lương nhân sự",
+      "Doanh thu chi tiết, sổ Quỹ Tiền Mặt, hóa đơn thuế GTGT và số dư tài khoản / ví ZNS",
+      "API Token, khóa bí mật (.env), mật khẩu đăng nhập, mã PIN và liên kết camera nội bộ",
+      "Quyền chỉnh sửa trực tiếp dữ liệu KiotViet (giá nhập, VAT) hoặc ghi dữ liệu 1Office"
+    ]
+  }
+}
