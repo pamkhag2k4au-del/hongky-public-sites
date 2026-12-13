@@ -366,7 +366,7 @@
     `).join('');
   }
 
-  // 4. HERO SLIDER
+  // 4. HERO SLIDER + MULTI-LAYER PARALLAX 3D ("BƯỚC VÀO TRONG TRANH")
   let slideIdx = 0;
   const slides = () => [...document.querySelectorAll('.slide')];
   const dots = () => [...document.querySelectorAll('.dot')];
@@ -380,7 +380,47 @@
   document.getElementById('slidePrev')?.addEventListener('click', () => goSlide(slideIdx - 1));
   document.getElementById('slideNext')?.addEventListener('click', () => goSlide(slideIdx + 1));
   dots().forEach((d) => d.addEventListener('click', () => goSlide(Number(d.dataset.slide))));
-  setInterval(() => goSlide(slideIdx + 1), 5500);
+  setInterval(() => goSlide(slideIdx + 1), 6000);
+
+  const heroEl = document.getElementById('parallaxHero');
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (heroEl && !reduceMotion) {
+    let targetX = 0, targetY = 0, curX = 0, curY = 0;
+    heroEl.addEventListener('mousemove', (e) => {
+      const rect = heroEl.getBoundingClientRect();
+      targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    });
+    heroEl.addEventListener('mouseleave', () => { targetX = 0; targetY = 0; });
+
+    function tickParallax() {
+      curX += (targetX - curX) * 0.07;
+      curY += (targetY - curY) * 0.07;
+      const scrollRatio = Math.min(1, Math.max(0, window.scrollY / Math.max(1, heroEl.offsetHeight)));
+      const activeSlide = heroEl.querySelector('.slide.active');
+      if (activeSlide) {
+        activeSlide.querySelectorAll('.parallax-layer').forEach((layer) => {
+          const d = Number(layer.dataset.depth || 0.2);
+          if (layer.classList.contains('slide-bg')) {
+            const tx = -curX * 18 * (1 + d);
+            const ty = -curY * 12 * (1 + d) + scrollRatio * 90;
+            const sc = 1.06 + scrollRatio * 0.08;
+            layer.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
+          } else if (layer.classList.contains('slide-content')) {
+            const tx = curX * 10;
+            const ty = curY * 6 - scrollRatio * 42;
+            layer.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+          } else {
+            const tx = -curX * 30 * d;
+            const ty = -curY * 20 * d + scrollRatio * 60 * d;
+            layer.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+          }
+        });
+      }
+      requestAnimationFrame(tickParallax);
+    }
+    requestAnimationFrame(tickParallax);
+  }
 
   // 5. TRỢ LÝ AI NHANH
   const aiPanel = document.getElementById('aiChatPanel');

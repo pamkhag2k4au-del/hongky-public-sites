@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261213e" />
+  <link rel="stylesheet" href="./styles.css?v=20261213f" />
 </head>
 <body>
   <!-- HIỆU ỨNG TUYẾT RƠI NHẸ MÙA LỄ HỘI T12 -->
@@ -46,12 +46,17 @@
   </header>
 
   <main>
-    <!-- FULL-BLEED HERO SLIDER NỀN TỐI ẤM -->
-    <section class="hero-slider" aria-label="Banner nổi bật Sủi Cảo Thiên Ý">
+    <!-- FULL-BLEED HERO SLIDER + MULTI-LAYER PARALLAX CHIỀU SÂU 3D -->
+    <section class="hero-slider" id="parallaxHero" aria-label="Banner nổi bật Sủi Cảo Thiên Ý">
       <div class="slides" id="heroSlides">
-        <article class="slide active" style="background-image:url('./assets/hero-banner-1.jpg')">
+        <article class="slide active">
+          <div class="slide-bg parallax-layer" data-depth="0.22" style="background-image:url('./assets/hero-banner-1.jpg')"></div>
           <div class="slide-overlay"></div>
-          <div class="container slide-content">
+          <div class="parallax-steam parallax-layer" data-depth="0.42" aria-hidden="true"></div>
+          <div class="parallax-bokeh parallax-layer" data-depth="0.65" aria-hidden="true">
+            <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+          </div>
+          <div class="container slide-content parallax-layer" data-depth="0.85">
             <span class="slide-kicker">HỒNG KÝ GROUP · SỦI CẢO THỦ CÔNG</span>
             <h1>VỎ MỎNG DAI<br /><span>NHÂN TÔM THỊT NGUYÊN CON</span></h1>
             <p>Gói tươi 100% mỗi sáng tại B4/21 Trần Đại Nghĩa, Tân Nhựt, Bình Chánh — nước dùng hầm xương thanh ngọt, đậm vị từ tô đầu tiên.</p>
@@ -62,28 +67,38 @@
           </div>
         </article>
 
-        <article class="slide" style="background-image:url('./assets/hero-banner-2.jpg')">
+        <article class="slide">
+          <div class="slide-bg parallax-layer" data-depth="0.22" style="background-image:url('./assets/hero-banner-2.jpg')"></div>
           <div class="slide-overlay"></div>
-          <div class="container slide-content">
+          <div class="parallax-steam parallax-layer" data-depth="0.42" aria-hidden="true"></div>
+          <div class="parallax-bokeh parallax-layer" data-depth="0.65" aria-hidden="true">
+            <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+          </div>
+          <div class="container slide-content parallax-layer" data-depth="0.85">
             <span class="slide-kicker">ƯU ĐÃI 15 NGÀY · 14/12 – 28/12/2026</span>
             <h1>ĂN NGON QUÁ ĐỜI<br /><span>COMBO CHỈ TỪ 79.000Đ</span></h1>
             <p>Thưởng thức trọn bộ Combo Mì Sủi Cảo, Dimsum xửng tre bốc khói &amp; Combo Gia Đình tiết kiệm đến 18%.</p>
             <div class="slide-actions">
               <a href="#uu-dai" class="cta-red">Săn ưu đãi ngay</a>
-              <a href="#thuc-don" class="cta-gold-outline">Xem 40+ món</a>
+              <a href="./thuc-don.html" class="cta-gold-outline">Xem 40+ món</a>
             </div>
           </div>
         </article>
 
-        <article class="slide" style="background-image:url('./assets/space-tdn.jpg')">
+        <article class="slide">
+          <div class="slide-bg parallax-layer" data-depth="0.22" style="background-image:url('./assets/space-tdn.jpg')"></div>
           <div class="slide-overlay"></div>
-          <div class="container slide-content">
+          <div class="parallax-steam parallax-layer" data-depth="0.42" aria-hidden="true"></div>
+          <div class="parallax-bokeh parallax-layer" data-depth="0.65" aria-hidden="true">
+            <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+          </div>
+          <div class="container slide-content parallax-layer" data-depth="0.85">
             <span class="slide-kicker">MỞ CỬA 07:00 – 22:00 MỖI NGÀY</span>
             <h1>KHÔNG GIAN ẤM CÚNG<br /><span>B4/21 TRẦN ĐẠI NGHĨA</span></h1>
             <p>Phục vụ tại bàn, mang về &amp; giao nóng nhanh khu vực Bình Chánh · Hotline quán 0981.645.670.</p>
             <div class="slide-actions">
               <button type="button" class="cta-red" data-open-modal="reservation">Giữ bàn trước</button>
-              <a href="#lien-he" class="cta-gold-outline">Tìm đường đến quán</a>
+              <button type="button" class="cta-gold-outline" data-open-modal="locator">Tìm đường đến quán</button>
             </div>
           </div>
         </article>
@@ -419,6 +434,6 @@
   </div>
 
   <div id="toast" class="toast" hidden></div>
-  <script src="./app.js?v=20261213d"></script>
+  <script src="./app.js?v=20261213f"></script>
 </body>
 </html>
