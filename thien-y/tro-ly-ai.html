@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THIÊN Ý AI — Trợ Lý AI Chính Thức | Sủi Cảo Thiên Ý</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: #140c0a; color: #fff; min-height: 100vh; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .hero-ai {
+      position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden;
+      background: #140c0a;
+    }
+    .hero-ai-bg {
+      position: absolute; top: 0; right: 0; bottom: 0; width: 60%;
+      background: url('./assets/space-tdn.jpg') center/cover no-repeat; opacity: .72;
+    }
+    .hero-ai-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, #140c0a 0%, rgba(20,12,10,.88) 32%, rgba(20,12,10,.2) 100%);
+    }
+    .wrap { position: relative; z-index: 2; max-width: 1200px; width: 100%; margin: 0 auto; padding: 40px 24px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 36px; align-items: center; }
+    .back-link { display: inline-block; color: #f0b441; font-size: 13px; font-weight: 700; margin-bottom: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .brand img { width: 56px; height: 56px; border-radius: 50%; background: #fff; padding: 3px; }
+    .brand strong { font-size: 22px; font-weight: 900; letter-spacing: .5px; color: #fff; display: block; }
+    .brand span { font-size: 11px; color: #f0b441; letter-spacing: 1.4px; font-weight: 800; }
+    .kicker { font-size: 11.5px; color: #f0b441; letter-spacing: 1.8px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+    .kicker::before { content: ''; width: 28px; height: 2px; background: #f0b441; }
+    h1 { font-size: clamp(32px, 4.5vw, 52px); font-weight: 900; line-height: 1.12; margin-bottom: 16px; }
+    h1 span { color: #f0a943; }
+    .desc { color: rgba(255,255,255,.78); font-size: 15.5px; line-height: 1.65; max-width: 520px; margin-bottom: 26px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .btn-red { background: #c50101; color: #fff; border: none; border-radius: 999px; padding: 13px 26px; font-weight: 800; font-size: 14px; }
+    .btn-zalo { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 13px 24px; font-weight: 800; font-size: 14px; }
+    .btn-zalo b { color: #38bdf8; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; max-width: 560px; }
+    .chip { background: rgba(255,255,255,.06); color: rgba(255,255,255,.85); border: 1px solid rgba(240,180,65,.3); border-radius: 999px; padding: 8px 14px; font-size: 12.5px; font-weight: 600; transition: .15s; }
+    .chip:hover { background: rgba(240,180,65,.2); border-color: #f0b441; color: #fff; }
+
+    .chat-card {
+      background: rgba(24,15,13,.94); border: 1px solid rgba(240,180,65,.28); border-radius: 20px;
+      overflow: hidden; backdrop-filter: blur(12px); box-shadow: 0 24px 60px rgba(0,0,0,.55);
+      display: flex; flex-direction: column; height: 480px;
+    }
+    .chat-hd { padding: 14px 18px; background: #2d1111; border-bottom: 1px solid rgba(255,255,255,.08); font-weight: 800; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .chat-hd span { font-size: 11px; color: #4ade80; }
+    .chat-log { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 88%; padding: 10px 14px; border-radius: 14px; font-size: 13.5px; line-height: 1.5; }
+    .msg.bot { background: rgba(255,255,255,.08); align-self: flex-start; }
+    .msg.user { background: #c50101; align-self: flex-end; }
+    .chat-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid rgba(255,255,255,.1); }
+    .chat-form input { flex: 1; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 10px 16px; color: #fff; font-family: inherit; font-size: 13.5px; }
+    .chat-form button { background: #f0b441; color: #1c1205; border: none; border-radius: 999px; padding: 10px 18px; font-weight: 900; font-size: 13px; }
+    @media (max-width: 920px) { .wrap { grid-template-columns: 1fr; } .hero-ai-bg { width: 100%; opacity: .35; } }
+  </style>
+</head>
+<body>
+  <section class="hero-ai">
+    <div class="hero-ai-bg"></div>
+    <div class="wrap">
+      <div>
+        <a href="./index.html" class="back-link">← Quay lại trang chủ Sủi Cảo Thiên Ý</a>
+        <div class="brand">
+          <img src="./assets/logo-thien-y.png" alt="Sủi Cảo Thiên Ý" />
+          <div>
+            <strong>SỦI CẢO THIÊN Ý</strong>
+            <span>HỒNG KÝ GROUP · GÓI TƯƠI MỖI SÁNG</span>
+          </div>
+        </div>
+        <div class="kicker">TRỢ LÝ AI CHÍNH THỨC</div>
+        <h1>THIÊN Ý AI – <span>Trợ lý AI</span> của<br />Sủi Cảo Thiên Ý</h1>
+        <p class="desc">Hỏi thực đơn 40+ món, tra giá chính xác, săn ưu đãi 15 ngày (14/12 – 28/12) và tìm quán Sủi Cảo Thiên Ý / Hồng Ký gần bạn nhất chỉ trong vài giây. Miễn phí 24/7.</p>
+        <div class="actions">
+          <button type="button" class="btn-red" id="focusChatBtn">💬 Trò chuyện ngay</button>
+          <a href="https://zalo.me/2396168891059012123" target="_blank" rel="noopener" class="btn-zalo">⚡ Mở trong <b>Zalo</b></a>
+        </div>
+        <div class="chips">
+          <button type="button" class="chip" data-q="Menu Thiên Ý có món gì ngon?">Menu Thiên Ý có món gì ngon?</button>
+          <button type="button" class="chip" data-q="Combo ưu đãi 79K gồm những gì?">Combo ưu đãi 79K gồm gì?</button>
+          <button type="button" class="chip" data-q="Quán ở đâu và mở cửa mấy giờ?">Quán ở đâu &amp; giờ mở cửa?</button>
+          <button type="button" class="chip" data-q="Giá Sủi Cảo Thập Cẩm và Há Cảo?">Giá Sủi Cảo &amp; Dimsum?</button>
+          <button type="button" class="chip" data-q="Số hotline đặt bàn và CSKH?">Hotline đặt bàn &amp; CSKH?</button>
+        </div>
+      </div>
+
+      <div class="chat-card">
+        <div class="chat-hd">🥟 THIÊN Ý AI <span>● Online 24/7</span></div>
+        <div class="chat-log" id="chatLog">
+          <div class="msg bot">Xin chào! Mình là <strong>Thiên Ý AI</strong>. Bạn gõ tên món (VD: <em>sủi cảo chiên, há cảo, combo</em>) hoặc bấm câu hỏi mẫu bên trái để mình trả lời ngay nhé!</div>
+        </div>
+        <form class="chat-form" id="chatForm">
+          <input id="chatInput" type="text" placeholder="Hỏi món ăn, giá, combo, địa chỉ..." autocomplete="off" required />
+          <button type="submit">Gửi</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let menuItems = [];
+    let combos = [];
+    fetch('./data/menu-public.json').then((r) => r.json()).then((d) => { menuItems = d.items || []; combos = d.combos || []; }).catch(() => {});
+
+    const log = document.getElementById('chatLog');
+    const input = document.getElementById('chatInput');
+    const fmt = (n) => Number(n || 0).toLocaleString('vi-VN') + 'đ';
+
+    function reply(q) {
+      const s = q.toLowerCase();
+      if (/combo|ưu đãi|79|15 ngày|khuyến mãi/.test(s)) {
+        return 'Ưu đãi 15 ngày (14/12 – 28/12/2026) gồm: Combo Đơn 79.000đ (gốc 94K), Combo Dimsum 164.000đ (gốc 202K) và Combo Gia Đình 264.000đ (gốc 316K).';
+      }
+      if (/địa chỉ|ở đâu|mấy giờ|mở cửa|bình chánh/.test(s)) {
+        return 'Sủi Cảo Thiên Ý ở B4/21 Trần Đại Nghĩa, Tân Nhựt, Bình Chánh, TP.HCM · Mở cửa 07:00 – 22:00 hàng ngày.';
+      }
+      if (/hotline|số điện thoại|cskh|đặt bàn|zalo/.test(s)) {
+        return 'Hotline đặt bàn quán Thiên Ý: 0981.645.670 · CSKH Hệ thống Hồng Ký: 076.922.6264 · hoặc bấm nút "Mở trong Zalo" bên trái nhé!';
+      }
+      const matched = menuItems.filter((i) => s.split(/\s+/).some((w) => w.length > 2 && i.name.toLowerCase().includes(w))).slice(0, 5);
+      if (matched.length) {
+        return 'Các món khớp yêu cầu của bạn:\n' + matched.map((m) => `• ${m.name}: ${fmt(m.price)}`).join('\n');
+      }
+      return 'Quán có 40+ món Sủi Cảo (từ 55K–99K), Mì Sủi Cảo (72K), Dimsum hấp nóng (từ 45K) và Nước Sâm Hồng Ký (22K). Bạn gõ tên món cụ thể hoặc bấm vào mục Thực đơn để xem đủ nhé!';
+    }
+
+    function send(q) {
+      if (!q.trim()) return;
+      log.insertAdjacentHTML('beforeend', `<div class="msg user">${q}</div>`);
+      const ans = reply(q).replace(/\n/g, '<br/>');
+      log.insertAdjacentHTML('beforeend', `<div class="msg bot">${ans}</div>`);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    document.getElementById('chatForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      send(input.value);
+      input.value = '';
+    });
+    document.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => send(c.dataset.q)));
+    document.getElementById('focusChatBtn').addEventListener('click', () => input.focus());
+  </script>
+</body>
+</html>
