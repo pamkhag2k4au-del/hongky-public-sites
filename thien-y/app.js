@@ -244,24 +244,67 @@
   function renderMenu() {}
 
   function renderCombos() {
-    const extraPromos = [
-      { code: 'UD-THIENY-1', name: 'Ưu đãi 15 ngày · Ăn Ngon Quá Đời', desc: 'Áp dụng tại B4/21 Trần Đại Nghĩa từ 14/12 đến hết 28/12/2026.', price: 79000, original_price: 94000, img: './assets/hero-banner-2.jpg', badge: 'Ưu đãi đến 28/12' },
-      { code: 'UD-THIENY-2', name: 'Tích điểm Hội viên · Quà Sinh nhật', desc: 'Quét QR Zalo OA nhận thông báo ưu đãi & quà tặng thành viên Hồng Ký.', price: 0, original_price: 0, img: './assets/dish-sc-chien.jpg', badge: 'Hội viên Hồng Ký' },
+    const hongKyPromos = [
+      {
+        code: 'HK-Q2-15',
+        name: 'Hồng Ký CN6 Quận 2 · Giảm 15% & Mua 5 Tặng 1',
+        desc: 'Áp dụng tháng 12/2026 tại CN6 Quận 2 (Giảm 15% tối đa 200K · Mua 5 Tặng 1 không giới hạn trần).',
+        price: 0,
+        original_price: 0,
+        img: './assets/hero-banner-2.jpg',
+        badge: 'Hồng Ký · CN6 Q2',
+        ctaLabel: 'Gọi CSKH 076.922.6264',
+        ctaUrl: 'tel:0769226264',
+      },
+      {
+        code: 'HK-Q2-V20',
+        name: 'Hồng Ký CN6 Quận 2 · Voucher Giảm 20%',
+        desc: 'Ưu đãi dành cho khách hàng quay lại CN6 Quận 2 (áp dụng theo thể lệ mã M3, tối đa 200.000đ/HĐ).',
+        price: 0,
+        original_price: 0,
+        img: './assets/dish-sc-tc.jpg',
+        badge: 'Voucher 20% · Q2',
+        ctaLabel: 'Xem chi nhánh gần bạn',
+        ctaAction: 'locator',
+      },
+      {
+        code: 'HK-TL-GV',
+        name: 'Hồng Ký CN2 Tên Lửa · Giờ Vàng Tháng 12',
+        desc: 'Ưu đãi khung giờ vàng dành riêng cho thực khách tại CN2 Tên Lửa, Bình Tân (tối đa 200.000đ/HĐ).',
+        price: 0,
+        original_price: 0,
+        img: './assets/dish-sc-nuoc.jpg',
+        badge: 'Hồng Ký · Tên Lửa',
+        ctaLabel: 'Tìm quán Tên Lửa',
+        ctaAction: 'locator',
+      },
+      {
+        code: 'UD-THIENY-2',
+        name: 'Hội viên Hồng Ký Group · Tích điểm & Quà Sinh nhật',
+        desc: 'Quan tâm Zalo OA nhận thông báo ưu đãi toàn hệ thống & quà tặng sinh nhật hội viên.',
+        price: 0,
+        original_price: 0,
+        img: './assets/dish-sc-chien.jpg',
+        badge: 'Hội viên Hồng Ký',
+        ctaLabel: 'Quan tâm Zalo OA',
+        ctaUrl: 'https://zalo.me/2396168891059012123',
+      },
     ];
     const imgs = ['./assets/combo-don.jpg', './assets/combo-dimsum.jpg', './assets/combo-giadinh.jpg'];
     const cards = [
       ...combos.map((c, idx) => ({
         code: c.code,
         name: c.name,
-        desc: 'Combo tiết kiệm áp dụng tại quán & mang về trong 15 ngày khai trương.',
+        desc: 'Áp dụng tại Sủi Cảo Thiên Ý B4/21 Trần Đại Nghĩa từ 14/12 đến hết 28/12/2026.',
         price: c.price,
         original_price: c.original_price,
         img: imgs[idx % imgs.length],
-        badge: 'Ưu đãi đến 28/12',
+        badge: 'Thiên Ý · Đến 28/12',
       })),
-      ...extraPromos,
+      ...hongKyPromos,
     ];
     const box = document.getElementById('comboGrid');
+    if (!box) return;
     box.innerHTML = cards.map((c) => `
       <article class="combo-card">
         <div class="combo-thumb">
@@ -281,7 +324,9 @@
               </div>
               <button type="button" class="cta-red btn-full" style="margin-top:8px" data-combo="${c.code}">+ Chọn combo</button>
             </div>
-          ` : `<a href="https://zalo.me/2396168891059012123" target="_blank" rel="noopener" class="cta-red btn-full">Quan tâm Zalo OA</a>`}
+          ` : (c.ctaAction === 'locator'
+            ? `<button type="button" class="cta-red btn-full" data-open-locator="1">${c.ctaLabel}</button>`
+            : `<a href="${c.ctaUrl || 'https://zalo.me/2396168891059012123'}" ${String(c.ctaUrl || '').startsWith('http') ? 'target="_blank" rel="noopener"' : ''} class="cta-red btn-full">${c.ctaLabel || 'Xem ưu đãi'}</a>`)}
         </div>
       </article>
     `).join('');
@@ -290,6 +335,12 @@
       btn.addEventListener('click', () => {
         const c = cards.find((x) => x.code === btn.dataset.combo);
         if (c && c.price > 0) addToCart(c.code, c.name, c.price);
+      });
+    });
+    box.querySelectorAll('[data-open-locator]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        renderLocator();
+        document.getElementById('locatorModal').hidden = false;
       });
     });
 
@@ -367,6 +418,7 @@
   document.getElementById('navOpenAiBtn')?.addEventListener('click', toggleAi);
   document.getElementById('closeAiChat')?.addEventListener('click', () => { aiPanel.hidden = true; });
   document.getElementById('closeAiGreeting')?.addEventListener('click', () => { aiGreeting.style.display = 'none'; });
+  if (aiGreeting) setTimeout(() => { aiGreeting.style.display = 'none'; }, 6000);
 
   const aiAnswers = {
     'Combo ưu đãi 15 ngày có gì?': 'Từ 14/12–28/12/2026 có 3 combo: Combo Đơn 79.000đ (gốc 94K), Combo Dimsum 164.000đ (gốc 202K) và Combo Gia Đình 264.000đ (gốc 316K).',
