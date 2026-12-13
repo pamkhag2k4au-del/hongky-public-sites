@@ -1,15 +1,16 @@
 :root {
-  --red: #c50101;
-  --red-dark: #930101;
-  --header-bg: #2d1111;
-  --foot-bg: #1d0b0b;
-  --gold: #ffcd3a;
-  --cream: #fff6ee;
-  --dark: #1d0b0b;
-  --text: #2b1a14;
-  --muted: #6c5a52;
-  --border: #ede0d4;
-  --green: #147d3f;
+  /* Bảng màu bản sắc riêng Sủi Cảo Thiên Ý — Hồng Ký Group (Ngọc Bích Trầm · Đỏ Son · Vàng Đồng · Kem Lụa) */
+  --red: #8e1922;
+  --red-dark: #681017;
+  --header-bg: #11362e;
+  --foot-bg: #0b241f;
+  --gold: #d4a24c;
+  --cream: #faf6ee;
+  --dark: #0e2c26;
+  --text: #1c2422;
+  --muted: #5a6662;
+  --border: #e6dfd2;
+  --green: #166534;
   --radius: 16px;
 }
 
@@ -26,8 +27,8 @@ button { font-family: inherit; cursor: pointer; }
 /* HEADER ĐỎ ĐEN CHUẨN MÌ CAY SEOUL */
 .site-header {
   position: sticky; top: 0; z-index: 60;
-  background: rgba(36, 8, 8, 0.96); backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255,255,255,.08);
+  background: rgba(17, 54, 46, 0.96); backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(212,162,76,.22);
 }
 .header-inner { height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand-logo { display: flex; align-items: center; gap: 10px; }
@@ -65,7 +66,7 @@ button { font-family: inherit; cursor: pointer; }
 .slide.active { opacity: 1; pointer-events: auto; }
 .slide-overlay {
   position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(22,7,7,.92) 0%, rgba(28,8,8,.62) 48%, rgba(22,7,7,.16) 100%);
+  background: linear-gradient(90deg, rgba(11,36,31,.93) 0%, rgba(17,54,46,.66) 48%, rgba(11,36,31,.18) 100%);
 }
 .slide-content { position: relative; z-index: 2; max-width: 640px; color: #fff; }
 .slide-kicker {
@@ -170,9 +171,9 @@ button { font-family: inherit; cursor: pointer; }
 .ways-copy p { color: rgba(255,255,255,.84); font-size: 15px; margin-bottom: 20px; }
 .ways-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
 .way-pill { padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #fff; }
-.way-pill.w1 { background: #d97706; }
-.way-pill.w2 { background: #dc2626; }
-.way-pill.w3 { background: #991b1b; }
+.way-pill.w1 { background: #1c574a; border: 1px solid rgba(212,162,76,.45); }
+.way-pill.w2 { background: #8e1922; border: 1px solid rgba(212,162,76,.45); }
+.way-pill.w3 { background: #b47b26; border: 1px solid rgba(255,255,255,.25); }
 .cta-gold-solid {
   background: var(--gold); color: #2b1a14; border: none; border-radius: 999px;
   padding: 13px 26px; font-size: 14px; font-weight: 900; transition: .18s;
@@ -268,9 +269,9 @@ button { font-family: inherit; cursor: pointer; }
 .btn-fb-oa { background: #1d0b0b; color: #fff; padding: 12px 22px; border-radius: 12px; font-weight: 800; font-size: 14px; }
 .oa-phone-wrap { display: flex; justify-content: center; }
 .oa-phone {
-  width: 240px; background: linear-gradient(180deg, #5c0808 0%, #2d0606 100%); color: #fff;
+  width: 240px; background: linear-gradient(180deg, #16473c 0%, #0b241f 100%); color: #fff;
   border: 7px solid #141212; border-radius: 34px; padding: 20px 18px 24px; text-align: center;
-  box-shadow: 0 24px 48px rgba(45,17,17,.28);
+  box-shadow: 0 24px 48px rgba(11,36,31,.3);
 }
 .oa-phone-notch { width: 76px; height: 10px; background: #141212; border-radius: 999px; margin: 0 auto 16px; }
 .oa-phone-logo { width: 56px; height: 56px; border-radius: 50%; background: #fff; padding: 3px; margin: 0 auto 10px; }
@@ -365,7 +366,7 @@ button { font-family: inherit; cursor: pointer; }
 .cat-card-count { display: block; font-size: 12px; font-weight: 600; color: var(--gold); margin-top: 2px; }
 
 /* TRANG THỰC ĐƠN RIÊNG (thuc-don.html) */
-.menu-hero-band { background: linear-gradient(120deg, #fff6ee 0%, #ffe9d6 100%); padding: 48px 0; border-bottom: 1px solid var(--border); }
+.menu-hero-band { background: linear-gradient(120deg, #faf6ee 0%, #eee6d6 100%); padding: 48px 0; border-bottom: 1px solid var(--border); }
 .menu-hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 36px; align-items: center; }
 .menu-count-pill { display: inline-block; background: #ffe4e6; color: var(--red); font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px; }
 .menu-hero-title { font-size: clamp(34px, 4.5vw, 52px); font-weight: 900; color: var(--red); line-height: 1.05; margin-bottom: 12px; }
