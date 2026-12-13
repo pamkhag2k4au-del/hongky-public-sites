@@ -108,8 +108,8 @@ button { font-family: inherit; cursor: pointer; }
 .stats-band { background: var(--cream); padding: 44px 0 28px; border-bottom: 1px solid var(--border); }
 .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
 .stat-num {
-  font-size: clamp(36px, 4.4vw, 52px); font-weight: 900; color: var(--red);
-  line-height: 1.05; letter-spacing: -.5px; font-variant-numeric: tabular-nums;
+  font-size: clamp(28px, 3.1vw, 42px); font-weight: 900; color: var(--red);
+  line-height: 1.08; letter-spacing: -.5px; font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 .stat-label { margin-top: 8px; font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: 1px; }
 
