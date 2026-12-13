@@ -173,14 +173,9 @@
     }
   }
 
-  // GPS TÌM QUÁN GẦN BẠN (Haversine thật — chuẩn danh bạ, không có CN4 Phú Nhuận)
+  // GPS TÌM QUÁN SỦI CẢO THIÊN Ý (100% thuần thương hiệu Sủi Cảo Thiên Ý)
   const BRANCHES = [
     { name: 'Sủi Cảo Thiên Ý — Trần Đại Nghĩa', addr: 'B4/21 Trần Đại Nghĩa, Tân Nhựt, Bình Chánh, TP.HCM', phone: '0981.645.670', lat: 10.7429, lng: 106.5653, featured: true },
-    { name: 'Hồng Ký Mì Gia — CN1 Trần Đại Nghĩa', addr: 'Số 1 Trần Đại Nghĩa, Tân Nhựt, Bình Chánh, TP.HCM', phone: '028 6675 6665', lat: 10.7435, lng: 106.5661 },
-    { name: 'Hồng Ký Mì Gia — CN2 Tên Lửa', addr: 'Khu Tên Lửa, Bình Tân, TP.HCM', phone: '076.922.6264', lat: 10.7468, lng: 106.6122 },
-    { name: 'Hồng Ký Mì Gia — CN5 Âu Cơ', addr: 'Âu Cơ, Quận 11, TP.HCM', phone: '076.922.6264', lat: 10.7789, lng: 106.6414 },
-    { name: 'Hồng Ký Mì Gia — CN3 Quận 1', addr: 'Quận 1, TP.HCM', phone: '076.922.6264', lat: 10.7756, lng: 106.7004 },
-    { name: 'Hồng Ký Mì Gia — CN6 Quận 2', addr: 'Quận 2, TP. Thủ Đức, TP.HCM', phone: '076.922.6264', lat: 10.7872, lng: 106.7498 },
   ];
 
   function distKm(lat1, lng1, lat2, lng2) {
@@ -244,48 +239,26 @@
   function renderMenu() {}
 
   function renderCombos() {
-    const hongKyPromos = [
+    const thienYExtraPromos = [
       {
-        code: 'HK-Q2-15',
-        name: 'Hồng Ký CN6 Quận 2 · Giảm 15% & Mua 5 Tặng 1',
-        desc: 'Áp dụng tháng 12/2026 tại CN6 Quận 2 (Giảm 15% tối đa 200K · Mua 5 Tặng 1 không giới hạn trần).',
+        code: 'TY-DATBAN',
+        name: 'Đặt bàn nhóm & Gia đình · Phục vụ nóng hổi',
+        desc: 'Đặt trước cho nhóm bạn & gia đình tại B4/21 Trần Đại Nghĩa, giữ bàn đẹp và lên món nhanh.',
         price: 0,
         original_price: 0,
         img: './assets/hero-banner-2.jpg',
-        badge: 'Hồng Ký · CN6 Q2',
-        ctaLabel: 'Gọi CSKH 076.922.6264',
-        ctaUrl: 'tel:0769226264',
+        badge: 'Đặt bàn Thiên Ý',
+        ctaLabel: 'Gọi quán 0981.645.670',
+        ctaUrl: 'tel:0981645670',
       },
       {
-        code: 'HK-Q2-V20',
-        name: 'Hồng Ký CN6 Quận 2 · Voucher Giảm 20%',
-        desc: 'Ưu đãi dành cho khách hàng quay lại CN6 Quận 2 (áp dụng theo thể lệ mã M3, tối đa 200.000đ/HĐ).',
-        price: 0,
-        original_price: 0,
-        img: './assets/dish-sc-tc.jpg',
-        badge: 'Voucher 20% · Q2',
-        ctaLabel: 'Xem chi nhánh gần bạn',
-        ctaAction: 'locator',
-      },
-      {
-        code: 'HK-TL-GV',
-        name: 'Hồng Ký CN2 Tên Lửa · Giờ Vàng Tháng 12',
-        desc: 'Ưu đãi khung giờ vàng dành riêng cho thực khách tại CN2 Tên Lửa, Bình Tân (tối đa 200.000đ/HĐ).',
-        price: 0,
-        original_price: 0,
-        img: './assets/dish-sc-nuoc.jpg',
-        badge: 'Hồng Ký · Tên Lửa',
-        ctaLabel: 'Tìm quán Tên Lửa',
-        ctaAction: 'locator',
-      },
-      {
-        code: 'UD-THIENY-2',
-        name: 'Hội viên Hồng Ký Group · Tích điểm & Quà Sinh nhật',
-        desc: 'Quan tâm Zalo OA nhận thông báo ưu đãi toàn hệ thống & quà tặng sinh nhật hội viên.',
+        code: 'TY-ZALO',
+        name: 'Quan tâm Zalo OA Sủi Cảo Thiên Ý · Nhận ưu đãi sớm',
+        desc: 'Nhận thông báo chương trình ưu đãi mới nhất, thực đơn theo mùa và quà tặng thành viên Thiên Ý.',
         price: 0,
         original_price: 0,
         img: './assets/dish-sc-chien.jpg',
-        badge: 'Hội viên Hồng Ký',
+        badge: 'Zalo OA Thiên Ý',
         ctaLabel: 'Quan tâm Zalo OA',
         ctaUrl: 'https://zalo.me/2396168891059012123',
       },
@@ -299,9 +272,9 @@
         price: c.price,
         original_price: c.original_price,
         img: imgs[idx % imgs.length],
-        badge: 'Thiên Ý · Đến 28/12',
+        badge: 'Ưu đãi đến 28/12',
       })),
-      ...hongKyPromos,
+      ...thienYExtraPromos,
     ];
     const box = document.getElementById('comboGrid');
     if (!box) return;
