@@ -309,10 +309,12 @@ button { font-family: inherit; cursor: pointer; }
 }
 .ai-greet-close { position: absolute; top: 6px; right: 8px; background: none; border: none; color: var(--muted); font-size: 12px; }
 .ai-fab {
-  width: 58px; height: 58px; border-radius: 50%; border: 3px solid var(--gold);
-  background: var(--red); color: #fff; display: grid; place-items: center; position: relative;
-  box-shadow: 0 10px 24px rgba(158,27,36,.45);
+  width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--gold);
+  background: #fff; padding: 0; display: grid; place-items: center; position: relative;
+  box-shadow: 0 10px 26px rgba(92,14,20,.42); transition: transform .2s;
 }
+.ai-fab:hover { transform: scale(1.07); }
+.ai-mascot-img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
 .ai-badge {
   position: absolute; top: -4px; right: -4px; background: #ef4444; color: #fff;
   width: 22px; height: 22px; border-radius: 50%; font-size: 11px; font-weight: 900;
