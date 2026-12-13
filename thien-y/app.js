@@ -89,48 +89,159 @@
     requestAnimationFrame(drawSnow);
   }
 
-  // 3. RENDER MENU & COMBOS
-  function renderTabs() {
-    const cats = ['Tất cả', ...new Set(allItems.map((i) => i.category).filter(Boolean))];
-    const box = document.getElementById('menuTabs');
-    box.innerHTML = cats.map((c) => `
-      <button type="button" class="menu-tab ${c === activeCat ? 'active' : ''}" data-cat="${c}">${c.toUpperCase()}</button>
-    `).join('');
-    box.querySelectorAll('.menu-tab').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeCat = btn.dataset.cat;
-        renderTabs();
-        renderMenu();
-      });
-    });
+  // 3. RENDER DANH MỤC NHÓM MÓN (TRANG CHỦ -> MỞ SANG thuc-don.html) & TRANG THỰC ĐƠN RIÊNG
+  const slugify = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  function renderCategoryShowcase() {
+    const grid = document.getElementById('categoryShowcaseGrid');
+    if (!grid) return;
+    const catImgs = {
+      'Sủi Cảo Thủ Công': './assets/dish-sc-tc.jpg',
+      'Mì & Hủ Tiếu': './assets/dish-sc-nuoc.jpg',
+      'Dimsum Hấp Nóng': './assets/dish-dimsum.jpg',
+      'Nước Sâm & Đồ Uống': './assets/combo-don.jpg',
+    };
+    const cats = [...new Set(allItems.map((i) => i.category).filter(Boolean))];
+    grid.innerHTML = cats.map((cat) => {
+      const count = allItems.filter((i) => i.category === cat).length;
+      const slug = slugify(cat);
+      const img = catImgs[cat] || pickImage({ category: cat, name: cat });
+      return `
+        <a class="cat-card" href="./thuc-don.html#${slug}">
+          <img src="${img}" alt="${cat}" loading="lazy" />
+          <div class="cat-card-label">
+            ${cat.toUpperCase()}
+            <span class="cat-card-count">${count} món · Bấm xem →</span>
+          </div>
+        </a>
+      `;
+    }).join('');
   }
 
-  function renderMenu() {
-    const grid = document.getElementById('menuGrid');
-    const list = activeCat === 'Tất cả' ? allItems : allItems.filter((i) => i.category === activeCat);
-    grid.innerHTML = list.map((item) => `
-      <article class="dish-card">
-        <div class="dish-img">
-          <img src="${pickImage(item)}" alt="${item.name}" loading="lazy" />
-          <span class="dish-cat">${item.category || 'Đặc sắc'}</span>
-        </div>
-        <div class="dish-body">
-          <h3 class="dish-name">${item.name}</h3>
-          <div class="dish-foot">
-            <span class="dish-price">${fmt(item.price)}</span>
-            <button type="button" class="btn-add" data-code="${item.code}">+ Chọn</button>
-          </div>
-        </div>
-      </article>
+  function renderMenuPage() {
+    const container = document.getElementById('menuGroupsContainer');
+    const pillBar = document.getElementById('menuPillBar');
+    if (!container || !pillBar) return;
+    const cats = [...new Set(allItems.map((i) => i.category).filter(Boolean))];
+    const countPill = document.getElementById('menuCountPill');
+    if (countPill) countPill.textContent = `${allItems.length} MÓN · ${cats.length} NHÓM`;
+
+    const icons = { 'Sủi Cảo Thủ Công': '🥟', 'Mì & Hủ Tiếu': '🍜', 'Dimsum Hấp Nóng': '🥢', 'Nước Sâm & Đồ Uống': '🧋' };
+    pillBar.innerHTML = cats.map((c, idx) => `
+      <a class="menu-pill ${idx === 0 ? 'active' : ''}" href="#${slugify(c)}">${icons[c] || '🍽️'} ${c}</a>
     `).join('');
 
-    grid.querySelectorAll('.btn-add').forEach((btn) => {
+    container.innerHTML = cats.map((cat) => {
+      const items = allItems.filter((i) => i.category === cat);
+      const slug = slugify(cat);
+      return `
+        <section class="menu-group-block" id="${slug}">
+          <div class="menu-group-head">
+            <h2>${icons[cat] || '🍽️'} ${cat}</h2>
+            <span class="menu-group-badge">${items.length} món</span>
+          </div>
+          <div class="menu-grid">
+            ${items.map((item) => `
+              <article class="dish-card">
+                <div class="dish-img">
+                  <img src="${pickImage(item)}" alt="${item.name}" loading="lazy" />
+                </div>
+                <div class="dish-body">
+                  <h3 class="dish-name">${item.name}</h3>
+                  <div class="dish-foot">
+                    <span class="dish-price">${fmt(item.price)}</span>
+                    <button type="button" class="btn-add" data-code="${item.code}">+ Chọn</button>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }).join('');
+
+    container.querySelectorAll('.btn-add').forEach((btn) => {
       btn.addEventListener('click', () => {
         const item = allItems.find((x) => x.code === btn.dataset.code);
         if (item) addToCart(item.code, item.name, item.price);
       });
     });
+
+    if (window.location.hash) {
+      const target = document.querySelector(window.location.hash);
+      if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 150);
+    }
   }
+
+  // GPS TÌM QUÁN GẦN BẠN (Haversine thật — chuẩn danh bạ, không có CN4 Phú Nhuận)
+  const BRANCHES = [
+    { name: 'Sủi Cảo Thiên Ý — Trần Đại Nghĩa', addr: 'B4/21 Trần Đại Nghĩa, Tân Nhựt, Bình Chánh, TP.HCM', phone: '0981.645.670', lat: 10.7429, lng: 106.5653, featured: true },
+    { name: 'Hồng Ký Mì Gia — CN1 Trần Đại Nghĩa', addr: 'Số 1 Trần Đại Nghĩa, Tân Nhựt, Bình Chánh, TP.HCM', phone: '028 6675 6665', lat: 10.7435, lng: 106.5661 },
+    { name: 'Hồng Ký Mì Gia — CN2 Tên Lửa', addr: 'Khu Tên Lửa, Bình Tân, TP.HCM', phone: '076.922.6264', lat: 10.7468, lng: 106.6122 },
+    { name: 'Hồng Ký Mì Gia — CN5 Âu Cơ', addr: 'Âu Cơ, Quận 11, TP.HCM', phone: '076.922.6264', lat: 10.7789, lng: 106.6414 },
+    { name: 'Hồng Ký Mì Gia — CN3 Quận 1', addr: 'Quận 1, TP.HCM', phone: '076.922.6264', lat: 10.7756, lng: 106.7004 },
+    { name: 'Hồng Ký Mì Gia — CN6 Quận 2', addr: 'Quận 2, TP. Thủ Đức, TP.HCM', phone: '076.922.6264', lat: 10.7872, lng: 106.7498 },
+  ];
+
+  function distKm(lat1, lng1, lat2, lng2) {
+    const R = 6371;
+    const dLat = ((lat2 - lat1) * Math.PI) / 180;
+    const dLng = ((lng2 - lng1) * Math.PI) / 180;
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) * Math.sin(dLng / 2) ** 2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function renderLocator(userCoords = null) {
+    const box = document.getElementById('branchLocatorList');
+    if (!box) return;
+    const list = BRANCHES.map((b) => ({
+      ...b,
+      km: userCoords ? distKm(userCoords.lat, userCoords.lng, b.lat, b.lng) : null,
+    }));
+    if (userCoords) list.sort((a, b) => a.km - b.km);
+    box.innerHTML = list.map((b, i) => `
+      <div class="loc-item ${i === 0 && userCoords ? 'nearest' : ''}">
+        <div>
+          <div class="loc-name">${b.name}${b.km !== null ? `<span class="loc-dist">${b.km.toFixed(1)} km</span>` : ''}</div>
+          <div class="loc-addr">${b.addr} · ☎ ${b.phone}</div>
+        </div>
+        <div class="loc-actions">
+          <a class="loc-btn" href="tel:${b.phone.replace(/\D/g, '')}">Gọi</a>
+          <a class="loc-btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.name + ' ' + b.addr)}" target="_blank" rel="noopener">Chỉ đường →</a>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  document.querySelectorAll('[data-open-modal="locator"]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      renderLocator();
+      document.getElementById('locatorModal').hidden = false;
+    });
+  });
+
+  document.getElementById('btnLocateGps')?.addEventListener('click', () => {
+    const st = document.getElementById('locStatus');
+    if (!navigator.geolocation) {
+      st.textContent = 'Trình duyệt không hỗ trợ GPS. Bạn chọn trực tiếp chi nhánh bên dưới nhé.';
+      return;
+    }
+    st.textContent = 'Đang lấy vị trí GPS của bạn...';
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        st.textContent = 'Đã định vị xong! Đang sắp xếp chi nhánh gần bạn nhất lên đầu tiên.';
+        renderLocator({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+      },
+      () => {
+        st.textContent = 'Bạn chưa cấp quyền vị trí — hiển thị danh sách đầy đủ các chi nhánh.';
+        renderLocator();
+      },
+      { timeout: 8000 }
+    );
+  });
+
+  function renderTabs() { renderCategoryShowcase(); renderMenuPage(); }
+  function renderMenu() {}
 
   function renderCombos() {
     const extraPromos = [
@@ -185,6 +296,20 @@
     const step = () => Math.max(280, Math.floor(box.clientWidth * 0.75));
     document.getElementById('promoPrev')?.addEventListener('click', () => box.scrollBy({ left: -step(), behavior: 'smooth' }));
     document.getElementById('promoNext')?.addEventListener('click', () => box.scrollBy({ left: step(), behavior: 'smooth' }));
+  }
+
+  const spaceTrack = document.getElementById('spaceTrack');
+  if (spaceTrack) {
+    const sStep = () => Math.max(320, Math.floor(spaceTrack.clientWidth * 0.72));
+    document.getElementById('spacePrev')?.addEventListener('click', () => spaceTrack.scrollBy({ left: -sStep(), behavior: 'smooth' }));
+    document.getElementById('spaceNext')?.addEventListener('click', () => spaceTrack.scrollBy({ left: sStep(), behavior: 'smooth' }));
+  }
+
+  const custTrack = document.getElementById('custTrack');
+  if (custTrack) {
+    const cStep = () => Math.max(320, Math.floor(custTrack.clientWidth * 0.72));
+    document.getElementById('custPrev')?.addEventListener('click', () => custTrack.scrollBy({ left: -cStep(), behavior: 'smooth' }));
+    document.getElementById('custNext')?.addEventListener('click', () => custTrack.scrollBy({ left: cStep(), behavior: 'smooth' }));
   }
 
   function addToCart(code, name, price) {

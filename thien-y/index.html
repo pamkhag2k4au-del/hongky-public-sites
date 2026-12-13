@@ -27,10 +27,10 @@
 
       <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính">
         <a href="#top" class="nav-link active">TRANG CHỦ</a>
-        <a href="#gioi-thieu" class="nav-link">GIỚI THIỆU</a>
-        <a href="#thuc-don" class="nav-link">THỰC ĐƠN</a>
+        <a href="./cau-chuyen.html" class="nav-link">GIỚI THIỆU</a>
+        <a href="./thuc-don.html" class="nav-link">THỰC ĐƠN</a>
         <a href="#uu-dai" class="nav-link">ƯU ĐÃI 15 NGÀY</a>
-        <a href="#lien-he" class="nav-link">CHI NHÁNH</a>
+        <button type="button" class="nav-link" data-open-modal="locator">CHI NHÁNH</button>
         <button type="button" class="nav-link nav-ai-link" id="navOpenAiBtn">TRỢ LÝ AI</button>
       </nav>
 
@@ -38,7 +38,7 @@
         <button type="button" class="btn-cart" id="openCartBtn" aria-label="Giỏ món">
           🛒 <span id="cartCount">0</span>
         </button>
-        <button type="button" class="btn-book" data-open-modal="reservation">Đặt bàn</button>
+        <button type="button" class="btn-book" data-open-modal="locator">Tìm quán</button>
         <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Mở menu">☰</button>
       </div>
     </div>
@@ -55,8 +55,8 @@
             <h1>VỎ MỎNG DAI<br /><span>NHÂN TÔM THỊT NGUYÊN CON</span></h1>
             <p>Gói tươi 100% mỗi sáng tại B4/21 Trần Đại Nghĩa, Tân Nhựt, Bình Chánh — nước dùng hầm xương thanh ngọt, đậm vị từ tô đầu tiên.</p>
             <div class="slide-actions">
-              <button type="button" class="cta-red" data-open-modal="reservation">Đặt bàn ngay</button>
-              <a href="#thuc-don" class="cta-gold-outline">Xem thực đơn</a>
+              <button type="button" class="cta-red" data-open-modal="locator">Tìm quán gần bạn</button>
+              <a href="./thuc-don.html" class="cta-gold-outline">Xem thực đơn</a>
             </div>
           </div>
         </article>
@@ -152,39 +152,109 @@
             <span class="way-pill w2">🥢 Cách 2 · Sủi Cảo Khô Sốt Dầu Hào</span>
             <span class="way-pill w3">🔥 Cách 3 · Sủi Cảo Chiên Giòn Vàng Rụm</span>
           </div>
-          <button type="button" class="cta-gold-solid" data-open-modal="reservation">Đặt bàn thưởng thức ngay</button>
+          <button type="button" class="cta-gold-solid" data-open-modal="locator">Tìm quán gần bạn</button>
         </div>
       </div>
     </section>
 
-    <!-- THỰC ĐƠN ĐẶC SẮC (40 MÓN ẢNH LỚN 4:3) -->
+    <!-- THỰC ĐƠN THEO NHÓM MÓN — BẤM SANG TRANG THỰC ĐƠN RIÊNG (CHUẨN MÌ CAY SEOUL) -->
     <section class="section menu-section" id="thuc-don">
       <div class="container">
-        <div class="sec-head-center">
-          <span class="sec-kicker">THỰC ĐƠN ĐẶC SẮC</span>
-          <h2 class="sec-title">CHỌN MÓN NGON HÔM NAY</h2>
+        <div class="sec-head-split">
+          <div>
+            <h2 class="sec-title-red">THỰC ĐƠN</h2>
+            <p class="sec-sub">Hơn 40 món Sủi Cảo thủ công &amp; Dimsum chuẩn vị, bấm vào từng nhóm để xem chi tiết.</p>
+          </div>
+          <a href="./thuc-don.html" class="sec-link-red">Mở toàn bộ thực đơn →</a>
         </div>
-
-        <div class="menu-tabs" id="menuTabs" role="tablist"></div>
-        <div class="menu-grid" id="menuGrid"></div>
+        <div class="cat-grid" id="categoryShowcaseGrid"></div>
       </div>
     </section>
 
-    <!-- CÂU CHUYỆN THƯƠNG HIỆU -->
+    <!-- VỀ CHÚNG TÔI — CHỮ TRÁI + ẢNH KHÔNG GIAN PHẢI + NÚT SANG TRANG CÂU CHUYỆN THƯƠNG HIỆU -->
     <section class="section about-section" id="gioi-thieu">
       <div class="container about-grid">
-        <div class="about-media">
-          <img src="./assets/hero-sc-tc.jpg" alt="Sủi Cảo Thập Cẩm Thiên Ý" />
-          <div class="about-badge">GÓI TƯƠI 100% MỖI SÁNG</div>
-        </div>
         <div class="about-copy">
-          <span class="sec-kicker">VỀ SỦI CẢO THIÊN Ý</span>
-          <h2 class="sec-title">HƯƠNG VỊ THỦ CÔNG<br />TRỌN VẸN TỪ TÔ ĐẦU TIÊN</h2>
+          <h2 class="sec-title-red">VỀ CHÚNG TÔI</h2>
           <p class="about-lead">
-            Thuộc hệ sinh thái <strong>Hồng Ký Group</strong>, Sủi Cảo Thiên Ý giữ trọn tinh hoa sủi cảo thủ công: vỏ vàng mỏng dai, nhân tôm thịt nguyên con tươi ngọt và nước dùng hầm xương thanh dịu mỗi sáng.
+            Thuộc hệ sinh thái ẩm thực <strong>Hồng Ký Group</strong>, Sủi Cảo Thiên Ý giữ trọn tinh hoa sủi cảo thủ công: vỏ vàng mỏng dai gói tươi 100% mỗi sáng, nhân tôm thịt nguyên con và nước dùng hầm xương thanh ngọt.<br /><br />
+            Không gian hiện đại, ấm cúng tại B4/21 Trần Đại Nghĩa — phù hợp cho cả nhóm bạn, gia đình và khách mang về.
           </p>
-          <a href="#lien-he" class="cta-red">XEM ĐỊA CHỈ &amp; ĐẶT BÀN →</a>
+          <a href="./cau-chuyen.html" class="cta-red">Câu chuyện thương hiệu</a>
         </div>
+        <div class="about-media">
+          <img src="./assets/space-tdn.jpg" alt="Không gian Sủi Cảo Thiên Ý" />
+        </div>
+      </div>
+    </section>
+
+    <!-- KHÔNG GIAN QUÁN — CAROUSEL SLIDE NGANG CHUẨN MÌ CAY SEOUL -->
+    <section class="section space-band" id="khong-gian">
+      <div class="container">
+        <div class="sec-head-split">
+          <div>
+            <h2 class="sec-title-red">KHÔNG GIAN</h2>
+            <p class="sec-sub">Rộng rãi, hiện đại, ấm cúng – hợp cho cả nhóm bạn và gia đình.</p>
+          </div>
+          <button type="button" class="sec-link-red" style="background:none;border:none" data-open-modal="reservation">Đặt bàn trước →</button>
+        </div>
+        <div class="promo-carousel-wrap">
+          <button type="button" class="carousel-btn prev" id="spacePrev" aria-label="Ảnh không gian trước">‹</button>
+          <div class="space-track" id="spaceTrack">
+            <div class="space-slide"><img src="./assets/space-tdn.jpg" alt="Không gian Sủi Cảo Thiên Ý Trần Đại Nghĩa" loading="lazy" /></div>
+            <div class="space-slide"><img src="./assets/hero-banner-2.jpg" alt="Bàn tiệc gia đình Sủi Cảo Thiên Ý" loading="lazy" /></div>
+            <div class="space-slide"><img src="./assets/combo-giadinh.jpg" alt="Combo nhóm bạn & gia đình" loading="lazy" /></div>
+            <div class="space-slide"><img src="./assets/hero-banner-1.jpg" alt="Quầy bếp sủi cảo gói tươi nóng hổi" loading="lazy" /></div>
+            <div class="space-slide"><img src="./assets/combo-dimsum.jpg" alt="Không gian thưởng thức Dimsum xửng tre" loading="lazy" /></div>
+          </div>
+          <button type="button" class="carousel-btn next" id="spaceNext" aria-label="Ảnh không gian tiếp theo">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GÓC KHÁCH HÀNG — NỀN TRẮNG + CAROUSEL TRƯỢT NGANG CHUẨN MÌ CAY SEOUL -->
+    <section class="section customer-band" id="goc-khach-hang">
+      <div class="container">
+        <div class="sec-head-split">
+          <div>
+            <h2 class="sec-title-red">GÓC KHÁCH HÀNG</h2>
+            <p class="sec-sub">Cảm ơn bạn đã chọn Sủi Cảo Thiên Ý! Ghé quán check-in &amp; gắn thẻ Fanpage Thiên Ý nhé.</p>
+          </div>
+          <a href="https://www.facebook.com/profile.php?id=61594401744265" target="_blank" rel="noopener" class="sec-link-red">Xem album Fanpage →</a>
+        </div>
+        <div class="promo-carousel-wrap">
+          <button type="button" class="carousel-btn prev" id="custPrev" aria-label="Ảnh khách trước">‹</button>
+          <div class="space-track" id="custTrack">
+            <div class="space-slide"><img src="./assets/combo-giadinh.jpg" alt="Bữa tiệc gia đình tại Sủi Cảo Thiên Ý" loading="lazy" /></div>
+            <div class="space-slide"><img src="./assets/dish-sc-tc.jpg" alt="Tô sủi cảo thập cẩm khách yêu thích" loading="lazy" /></div>
+            <div class="space-slide"><img src="./assets/dish-sc-chien.jpg" alt="Sủi cảo chiên giòn check-in tại bàn" loading="lazy" /></div>
+            <div class="space-slide"><img src="./assets/combo-dimsum.jpg" alt="Xửng Dimsum hấp nóng tại Thiên Ý" loading="lazy" /></div>
+            <div class="space-slide"><img src="./assets/dish-sc-kho.jpg" alt="Sủi cảo khô sốt đậm đà" loading="lazy" /></div>
+          </div>
+          <button type="button" class="carousel-btn next" id="custNext" aria-label="Ảnh khách tiếp theo">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TUYỂN DỤNG & NHƯỢNG QUYỀN (2 THẺ LỚN CHUẨN MÌ CAY SEOUL) -->
+    <section class="section dual-cta-band" id="hop-tac">
+      <div class="container dual-cta-grid">
+        <article class="dual-cta-card" style="background-image:url('./assets/space-tdn.jpg')">
+          <div class="dual-cta-overlay"></div>
+          <div class="dual-cta-body">
+            <h3>GIA NHẬP ĐỘI NGŨ THIÊN Ý</h3>
+            <p>Tuyển dụng Phục vụ, Thu ngân, Phụ bếp tại hệ thống Hồng Ký Group. Ca linh hoạt, đào tạo bài bản.</p>
+            <a href="https://zalo.me/2396168891059012123" target="_blank" rel="noopener" class="cta-gold-solid">Xem việc làm</a>
+          </div>
+        </article>
+        <article class="dual-cta-card" style="background-image:url('./assets/hero-banner-2.jpg')">
+          <div class="dual-cta-overlay"></div>
+          <div class="dual-cta-body">
+            <h3>NHƯỢNG QUYỀN THƯƠNG HIỆU</h3>
+            <p>Mở quán cùng Hồng Ký Group — mô hình vận hành chuẩn hóa, cung ứng đồng bộ &amp; hỗ trợ khai trương.</p>
+            <a href="tel:0769226264" class="cta-gold-solid">Tìm hiểu nhượng quyền</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -250,6 +320,23 @@
       <button type="button" data-ai-q="Combo ưu đãi 15 ngày có gì?">Combo 79K có gì?</button>
       <button type="button" data-ai-q="Món nào ngon nhất quán?">Món ngon nhất?</button>
       <button type="button" data-ai-q="Địa chỉ và giờ mở cửa?">Địa chỉ &amp; giờ mở?</button>
+    </div>
+  </div>
+
+  <!-- MODAL TÌM QUÁN GẦN BẠN (GPS ĐỊNH VỊ THẬT) -->
+  <div class="modal-backdrop" id="locatorModal" hidden>
+    <div class="modal-box modal-wide" role="dialog" aria-modal="true" aria-labelledby="locTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="locTitle">📍 Tìm Quán Gần Bạn (Định vị GPS)</h3>
+          <p id="locStatus" class="loc-status">Bấm định vị GPS để hệ thống tự sắp xếp quán Sủi Cảo Thiên Ý &amp; Hồng Ký gần bạn nhất.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal>✕</button>
+      </div>
+      <div class="loc-controls">
+        <button type="button" class="cta-red" id="btnLocateGps">🎯 Định vị GPS gần tôi nhất</button>
+      </div>
+      <div id="branchLocatorList" class="loc-list"></div>
     </div>
   </div>
 
